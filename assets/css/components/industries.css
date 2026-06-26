@@ -1,0 +1,81 @@
+/* ============================================================
+   IPG REVAMP — Industries Section
+   ============================================================ */
+
+.industries {
+  background: var(--chamber);
+  padding: var(--section-py) var(--pad-x);
+}
+
+.ind-grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ind-card {
+  background: var(--chamber);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+/* Kinetic underline grows on hover */
+.ind-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--kinetic);
+  transition: width 0.4s var(--ease-standard);
+}
+.ind-card:hover::after { width: 100%; }
+.ind-card:hover { background: var(--steel); }
+
+.ind-num {
+  font-family: var(--ff-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--exhaust);
+  font-variation-settings: 'wght' 500, 'opsz' var(--vf-opsz-micro);
+}
+
+.ind-name {
+  font-family: var(--ff-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  font-variation-settings: 'wght' 700, 'opsz' var(--vf-opsz-large);
+  transition: var(--font-transition);
+}
+
+.ind-card:hover .ind-name {
+  font-variation-settings: 'wght' 800, 'opsz' var(--vf-opsz-large);
+}
+
+.ind-det {
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: var(--cloud);
+  font-weight: 400;
+  flex: 1;
+  font-variation-settings: var(--vf-body);
+}
+
+@media (max-width: 1024px) {
+  .ind-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .ind-grid { grid-template-columns: 1fr; }
+}

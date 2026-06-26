@@ -1,0 +1,30 @@
+/* ============================================================
+   IPG REVAMP — Custom Cursor
+   ============================================================ */
+
+#cur {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  background: var(--kinetic);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s, height 0.25s;
+}
+
+#cur-r {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(75, 141, 184, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+body:has(a:hover) #cur   { width: 11px; height: 11px; }
+body:has(a:hover) #cur-r { width: 48px; height: 48px; border-color: rgba(232, 77, 26, 0.55); }

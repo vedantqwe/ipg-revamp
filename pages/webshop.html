@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pump Webshop Netherlands | Spare Parts &amp; Accessories | IPG</title>
+  <meta name="description" content="IPG online pump shop — order spare parts, accessories and small pumps directly. Fast delivery. Official dealer of SAER, Lowara, Flygt, Ebara, Homa, Grundfos and more." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.industrialpumps.nl/webshop" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components/cursor.css" />
+  <link rel="stylesheet" href="../assets/css/components/nav.css" />
+  <link rel="stylesheet" href="../assets/css/components/hero.css" />
+  <link rel="stylesheet" href="../assets/css/components/footer.css" />
+
+  <style>
+    /* ── Category grid ── */
+    .shop-cats {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,.04);
+    }
+    .shop-cat {
+      background: var(--chamber);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      cursor: pointer;
+      transition: background .25s;
+    }
+    .shop-cat:hover { background: var(--steel); }
+    .shop-cat-icon {
+      width: 3rem; height: 3rem;
+      background: rgba(255,199,44,.1);
+      border: 1px solid rgba(255,199,44,.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .shop-cat-name { font-family: var(--ff-display); font-size: 1.1rem; font-weight: 700; color: var(--white); letter-spacing: -.01em; }
+    .shop-cat-count { font-family: var(--ff-mono); font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: var(--kinetic); }
+    .shop-cat-desc { font-size: .84rem; line-height: 1.65; color: var(--cloud); font-weight: 300; }
+    .shop-cat-link {
+      display: flex; align-items: center; gap: .5rem;
+      font-family: var(--ff-mono); font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--kinetic); margin-top: auto;
+      transition: gap .2s;
+    }
+    .shop-cat-link:hover { gap: .9rem; }
+    .shop-cat-link::after { content: '→'; }
+
+    /* ── Manufacturer brands ── */
+    .brands-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: rgba(4,6,10,.08);
+    }
+    .brand-card {
+      background: var(--vapor);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      transition: background .2s;
+      cursor: pointer;
+      text-align: center;
+    }
+    .brand-card:hover { background: #e8ecef; }
+    .brand-logo {
+      font-family: var(--ff-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      color: var(--void);
+    }
+    .brand-role {
+      font-family: var(--ff-mono);
+      font-size: .58rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--exhaust);
+      text-align: center;
+    }
+
+    /* ── Product listings ── */
+    .products-header {
+      max-width: var(--max-w);
+      margin: 0 auto 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .products-header-title {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    .filter-tabs { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .filter-tab {
+      font-family: var(--ff-mono);
+      font-size: .62rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: .45rem 1rem;
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--cloud);
+      background: transparent;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .filter-tab:hover, .filter-tab.active {
+      background: var(--kinetic);
+      border-color: var(--kinetic);
+      color: var(--void);
+    }
+    .products-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,.04);
+    }
+    .product-card {
+      background: var(--chamber);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+      transition: background .2s;
+    }
+    .product-card:hover { background: var(--steel); }
+    .product-brand {
+      font-family: var(--ff-mono);
+      font-size: .6rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--kinetic);
+    }
+    .product-name {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -.01em;
+      line-height: 1.2;
+    }
+    .product-desc {
+      font-size: .82rem;
+      line-height: 1.65;
+      color: var(--cloud);
+      font-weight: 300;
+    }
+    .product-specs { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: auto; }
+    .product-spec-tag {
+      font-family: var(--ff-mono);
+      font-size: .58rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--exhaust);
+      border: 1px solid rgba(255,255,255,.06);
+      padding: .2rem .6rem;
+    }
+    .product-actions { display: flex; gap: .8rem; margin-top: .5rem; }
+    .btn-enquire {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      font-family: var(--ff-mono); font-size: .62rem; letter-spacing: .15em; text-transform: uppercase;
+      background: var(--kinetic); color: var(--void); font-weight: 700;
+      padding: .6rem 1rem;
+      transition: background .2s;
+    }
+    .btn-enquire:hover { background: var(--kinetic-dk); }
+    .btn-info {
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-mono); font-size: .62rem; letter-spacing: .15em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,.12); color: var(--cloud);
+      padding: .6rem 1rem;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-info:hover { border-color: var(--white); color: var(--white); }
+
+    /* ── Webshop info banner ── */
+    .shop-info {
+      background: var(--void);
+      border-top: 1px solid rgba(255,255,255,.04);
+      padding: var(--section-py) var(--pad-x);
+    }
+    .shop-info-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,.04);
+    }
+    .si-card { background: var(--chamber); padding: 2rem; }
+    .si-icon { font-size: 1.5rem; margin-bottom: .8rem; }
+    .si-ttl { font-family: var(--ff-display); font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: .5rem; }
+    .si-txt { font-size: .82rem; line-height: 1.65; color: var(--cloud); font-weight: 300; }
+
+    @media(max-width:1024px) {
+      .shop-cats { grid-template-columns: 1fr 1fr; }
+      .brands-grid { grid-template-columns: repeat(3, 1fr); }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .shop-info-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width:640px) {
+      .shop-cats, .products-grid { grid-template-columns: 1fr; }
+      .brands-grid { grid-template-columns: 1fr 1fr; }
+      .shop-info-inner { grid-template-columns: 1fr; }
+      .products-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cur" aria-hidden="true"></div>
+  <div id="cur-r" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-topbar">
+      <div class="nav-topbar-inner">
+        <ul class="nav-usps" aria-label="Key benefits">
+          <li><i class="fas fa-circle-check" aria-hidden="true"></i><span data-nl="Gratis advies">Free advice</span></li>
+          <li><i class="fas fa-truck-fast" aria-hidden="true"></i><span data-nl="Snelle levering">Fast delivery</span></li>
+          <li><i class="fas fa-headset" aria-hidden="true"></i><span data-nl="24/7 technische support">24/7 technical support</span></li>
+          <li><i class="fas fa-award" aria-hidden="true"></i><span data-nl="ISO 9001 &amp; VCA** gecertificeerd">ISO 9001 &amp; VCA** certified</span></li>
+        </ul>
+        <div class="nav-topbar-right">
+          <div class="nav-socials" aria-label="Social media">
+            <a href="https://www.linkedin.com/company/industrial-pump-group-nederland-b-v-/" target="_blank" rel="noopener noreferrer" aria-label="IPG on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/industrialpumps.nl" target="_blank" rel="noopener noreferrer" aria-label="IPG on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/industrialpumps.nl/" target="_blank" rel="noopener noreferrer" aria-label="IPG on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          </div>
+          <div class="lang-switcher" role="group" aria-label="Language selection">
+            <button class="lang-btn" data-lang-target="nl" aria-label="Switch to Dutch">NL</button>
+            <span class="lang-sep" aria-hidden="true">|</span>
+            <button class="lang-btn active" data-lang-target="en" aria-label="Switch to English">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-main">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo" aria-label="Industrial Pump Group — Home">
+          <img src="https://industrialpumps.nl/Files/Images/Structure/IPG-Logo.png" alt="IPG Industrial Pump Group" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <span class="nav-logo-text" style="display:none;">IPG<em>.</em></span>
+        </a>
+        <ul class="nav-links">
+          <li class="has-mega" data-mega="pumps"><a href="products.html"><span data-nl="Pompen">Pumps</span> <span class="nav-arrow" aria-hidden="true"></span></a></li>
+          <li class="has-mega" data-mega="overhaul"><a href="overhaul.html"><span data-nl="Revisie">Overhaul</span> <span class="nav-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="webshop.html"><span data-nl="Webshop">Webshop</span></a></li>
+          <li class="has-mega" data-mega="more"><a href="about.html"><span data-nl="Meer IPG">More IPG</span> <span class="nav-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="contact.html"><span data-nl="Contact">Contact</span></a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="tel:0251222566" class="nav-phone" aria-label="Call (0251) 222 566">
+            <span class="nav-phone-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></span>
+            <span class="nav-phone-text"><span class="nav-phone-num">(0251) 222 566</span><span class="nav-phone-sub" data-nl="Beschikbaar tot 17:00 uur">Available until 05:00 PM</span></span>
+          </a>
+          <a href="contact.html" class="nav-cta" data-nl="Offerte">Quotation</a>
+        </div>
+      </div>
+    </div>
+    <div class="mega-menu" id="mega-pumps" role="region" aria-label="Pumps navigation"><div class="mega-inner"><div class="mega-col"><div class="mega-col-hdr">Segments</div><ul class="mega-list"><li><a href="industries.html#agro">Agro</a></li><li><a href="industries.html#chemical">Chemical industry</a></li><li><a href="industries.html#oil-gas">Oil and gas industry</a></li><li><a href="industries.html#metal">Metal industry</a></li><li><a href="industries.html#water">Water treatment</a></li></ul><a href="industries.html" class="mega-all">All Segments</a></div><div class="mega-col"><div class="mega-col-hdr">Applications</div><ul class="mega-list"><li><a href="products.html#boiler">Boiler feed</a></li><li><a href="products.html#cooling">Cooling water</a></li><li><a href="products.html#drainage">Drainage</a></li><li><a href="products.html#fire">Fire fight</a></li><li><a href="products.html#waste">Waste water</a></li></ul><a href="products.html" class="mega-all">All applications</a></div><div class="mega-col"><div class="mega-col-hdr">Pump Types</div><ul class="mega-list"><li><a href="products.html#api">API pumps</a></li><li><a href="products.html#close-coupled">Close-coupled pumps</a></li><li><a href="products.html#multistage">Multistage pumps</a></li><li><a href="products.html#vertical">Vertical turbine pumps</a></li><li><a href="products.html#progressive">Progressive Cavity Pumps</a></li></ul><a href="products.html" class="mega-all">All pump types</a></div><div class="mega-col"><div class="mega-col-hdr">Manufacturers</div><ul class="mega-list"><li><a href="products.html#saer">SAER</a></li><li><a href="products.html#lowara">Lowara</a></li><li><a href="products.html#flygt">Flygt</a></li><li><a href="products.html#ebara">Ebara</a></li><li><a href="products.html#homa">Homa</a></li><li><a href="xylem.html">Xylem (Flygt · Lowara · Godwin)</a></li></ul><a href="products.html" class="mega-all">All manufacturers</a></div></div></div>
+    <div class="mega-menu" id="mega-overhaul" role="region" aria-label="Overhaul navigation"><div class="mega-inner"><div class="mega-col"><div class="mega-col-hdr">Overhaul by IPG</div><ul class="mega-list"><li><a href="overhaul.html#pump-overhaul">Pump overhaul</a></li><li><a href="overhaul.html#sustainable">Sustainable and circular</a></li><li><a href="overhaul.html#preventive">Preventive maintenance</a></li><li><a href="overhaul.html#onsite">On-site inspection</a></li><li><a href="about.html">About IPG</a></li></ul><a href="overhaul.html" class="mega-all">See all overhaul options</a></div><div class="mega-col"><div class="mega-col-hdr">Overhaul To</div><ul class="mega-list"><li><a href="overhaul.html#api">API pumps</a></li><li><a href="overhaul.html#boiler">Boiler feed pumps</a></li><li><a href="overhaul.html#chemical">Chemical standard pumps</a></li><li><a href="overhaul.html#cooling">Cooling water pumps</a></li><li><a href="overhaul.html#mixed">Mixed flow pumps</a></li></ul></div><div class="mega-col"><div class="mega-col-hdr">Overhaul To</div><ul class="mega-list"><li><a href="overhaul.html#progressive">Progressive Cavity Pumps</a></li><li><a href="overhaul.html#split">Split case pumps</a></li><li><a href="overhaul.html#vertical">Vertical turbine pumps</a></li><li><a href="overhaul.html#water">Water standard pumps</a></li></ul></div><div class="mega-col mega-img-col"><div class="mega-img-placeholder">IPG</div></div></div></div>
+    <div class="mega-menu" id="mega-more" role="region" aria-label="More IPG navigation"><div class="mega-inner mega-inner--narrow"><div class="mega-col"><div class="mega-col-hdr">More IPG</div><ul class="mega-list"><li><a href="about.html">About IPG</a></li><li><a href="about.html#certificates">Certificates</a></li><li><a href="about.html#pump-school">Pump School</a></li><li><a href="sustainability.html">Sustainability</a></li></ul></div><div class="mega-col"><div class="mega-col-hdr">Quick Links</div><ul class="mega-list"><li><a href="contact.html">Request a quote</a></li><li><a href="overhaul.html">Pump overhaul</a></li><li><a href="webshop.html">Webshop</a></li><li><a href="contact.html">Download brochure</a></li></ul></div></div></div>
+  </nav>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div style="max-width:var(--max-w);margin:0 auto;">
+      <div class="page-hero-eye">Online Ordering</div>
+      <h1 class="page-hero-ttl">Webshop</h1>
+      <p class="page-hero-dsc">Order pump parts, accessories and small pump units directly online. Fast delivery. Official dealer prices. Any questions — call us on (0251) 222 566.</p>
+    </div>
+  </div>
+
+  <!-- Webshop info cards -->
+  <section class="shop-info">
+    <div class="shop-info-inner">
+      <div class="si-card">
+        <div class="si-icon">🚚</div>
+        <div class="si-ttl">Fast Delivery</div>
+        <p class="si-txt">Just-in-time deliveries from our warehouse. Most items in stock for same-day or next-day dispatch.</p>
+      </div>
+      <div class="si-card">
+        <div class="si-icon">✓</div>
+        <div class="si-ttl">Official Dealer Prices</div>
+        <p class="si-txt">Competitive pricing as official dealer and Dutch importer for leading pump brands. No hidden charges.</p>
+      </div>
+      <div class="si-card">
+        <div class="si-icon">🔧</div>
+        <div class="si-ttl">Expert Advice</div>
+        <p class="si-ttl" style="font-size:.82rem;font-weight:300;color:var(--cloud);font-family:var(--ff-body);">Not sure what part you need? Our specialists are available until 05:00 PM — call (0251) 222 566.</p>
+      </div>
+      <div class="si-card">
+        <div class="si-icon">↩</div>
+        <div class="si-ttl">Easy Returns</div>
+        <p class="si-txt">If a part doesn't fit, contact us. We'll find the right component and arrange a straightforward exchange.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="industries" aria-labelledby="cat-heading">
+    <div class="sec-hdr rv">
+      <div>
+        <div class="sec-eye">Browse by Category</div>
+        <h2 class="sec-ttl" id="cat-heading">Product<br>Categories</h2>
+      </div>
+      <p class="sec-dsc">Parts, accessories and pump units from all major manufacturers — for every application.</p>
+    </div>
+    <div class="shop-cats rv">
+      <div class="shop-cat">
+        <div class="shop-cat-icon">⚙</div>
+        <div class="shop-cat-name">Mechanical Seals</div>
+        <span class="shop-cat-count">In stock</span>
+        <p class="shop-cat-desc">Single and double mechanical seals for all pump types. Compatible with SAER, Lowara, Grundfos, Flygt, Ebara, Homa and more. Various materials: SiC, carbon, Viton, PTFE.</p>
+        <a href="contact.html" class="shop-cat-link">Enquire</a>
+      </div>
+      <div class="shop-cat">
+        <div class="shop-cat-icon">🔩</div>
+        <div class="shop-cat-name">Bearings &amp; Shafts</div>
+        <span class="shop-cat-count">In stock</span>
+        <p class="shop-cat-desc">High-quality bearings and shafts for pump overhaul and replacement. Ball bearings, roller bearings and shaft seals for horizontal and vertical pump configurations.</p>
+        <a href="contact.html" class="shop-cat-link">Enquire</a>
+      </div>
+      <div class="shop-cat">
+        <div class="shop-cat-icon">💧</div>
+        <div class="shop-cat-name">Impellers</div>
+        <span class="shop-cat-count">To order</span>
+        <p class="shop-cat-desc">OEM and compatible impellers for centrifugal, multistage and submersible pumps. Cast iron, stainless steel, bronze and duplex options available.</p>
+        <a href="contact.html" class="shop-cat-link">Enquire</a>
+      </div>
+      <div class="shop-cat">
+        <div class="shop-cat-icon">🔌</div>
+        <div class="shop-cat-name">Small Pump Units</div>
+        <span class="shop-cat-count">From stock</span>
+        <p class="shop-cat-desc">Close-coupled and centrifugal pumps from SAER and Lowara for light industrial, HVAC and water supply applications. Ready to install — plug and pump.</p>
+        <a href="contact.html" class="shop-cat-link">Enquire</a>
+      </div>
+      <div class="shop-cat">
+        <div class="shop-cat-icon">📦</div>
+        <div class="shop-cat-name">Wear Parts &amp; Gaskets</div>
+        <span class="shop-cat-count">In stock</span>
+        <p class="shop-cat-desc">Wear rings, wear plates, gaskets and O-rings for all pump types. NBR, EPDM, Viton and PTFE materials. Essential stock for maintenance teams.</p>
+        <a href="contact.html" class="shop-cat-link">Enquire</a>
+      </div>
+      <div class="shop-cat">
+        <div class="shop-cat-icon">🛠</div>
+        <div class="shop-cat-name">Pump Accessories</div>
+        <span class="shop-cat-count">In stock</span>
+        <p class="shop-cat-desc">Pressure gauges, flow meters, non-return valves, couplings and mounting hardware. Everything to complete your pump installation or maintenance job.</p>
+        <a href="contact.html" class="shop-cat-link">Enquire</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manufacturer brands -->
+  <section class="products light-section" aria-labelledby="brands-heading">
+    <div class="sec-hdr rv">
+      <div>
+        <div class="sec-eye">Official Dealer</div>
+        <h2 class="sec-ttl" id="brands-heading">Manufacturer<br>Partners</h2>
+      </div>
+      <p class="sec-dsc">IPG is official dealer and Dutch importer for the world's leading pump brands. Genuine parts, factory support.</p>
+    </div>
+    <div class="brands-grid rv">
+      <div class="brand-card">
+        <div class="brand-logo">SAER</div>
+        <div class="brand-role">Dutch Importer</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-logo">Lowara</div>
+        <div class="brand-role">Official Dealer</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-logo">Grundfos</div>
+        <div class="brand-role">Official Dealer</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-logo">Flygt</div>
+        <div class="brand-role">Authorized Partner</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-logo">Ebara</div>
+        <div class="brand-role">Authorized Partner</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-logo">Homa</div>
+        <div class="brand-role">Authorized Partner</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-logo">Seepex</div>
+        <div class="brand-role">Official Dealer</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-logo">Grindex</div>
+        <div class="brand-role">Authorized Partner</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-logo">Netzsch</div>
+        <div class="brand-role">Authorized Partner</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-logo">Wilo</div>
+        <div class="brand-role">Authorized Partner</div>
+      </div>
+      <a href="xylem.html" class="brand-card" style="text-decoration:none;">
+        <div class="brand-logo" style="color:#1354A3;">Xylem</div>
+        <div style="font-family:var(--ff-mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:#1354A3;text-align:center;font-weight:700;">Flygt · Lowara · Godwin</div>
+        <div class="brand-role">View Catalogue →</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Popular products -->
+  <section class="industries" aria-labelledby="pop-heading" style="padding-top:0;">
+    <div class="sec-hdr rv">
+      <div>
+        <div class="sec-eye">Frequently Ordered</div>
+        <h2 class="sec-ttl" id="pop-heading">Popular<br>Products</h2>
+      </div>
+      <p class="sec-dsc">Our most requested pump units and parts — available from stock for fast delivery.</p>
+    </div>
+    <div class="products-grid rv">
+      <div class="product-card">
+        <div class="product-brand">SAER</div>
+        <div class="product-name">IR Series — Centrifugal Pump</div>
+        <p class="product-desc">Compact, close-coupled centrifugal pump for clean water and light industrial applications. Cast iron construction. Single-phase and three-phase versions available.</p>
+        <div class="product-specs">
+          <span class="product-spec-tag">Centrifugal</span>
+          <span class="product-spec-tag">Clean water</span>
+          <span class="product-spec-tag">From stock</span>
+        </div>
+        <div class="product-actions">
+          <a href="contact.html" class="btn-enquire">Request price →</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-brand">Lowara</div>
+        <div class="product-name">e-SV Series — Multistage Pump</div>
+        <p class="product-desc">Vertical multistage pump in AISI 304 stainless steel. Ideal for water supply, pressure boosting, irrigation and industrial processes. High efficiency IE3 motor.</p>
+        <div class="product-specs">
+          <span class="product-spec-tag">Multistage</span>
+          <span class="product-spec-tag">Stainless steel</span>
+          <span class="product-spec-tag">From stock</span>
+        </div>
+        <div class="product-actions">
+          <a href="contact.html" class="btn-enquire">Request price →</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-brand">Flygt</div>
+        <div class="product-name">N-Pump — Submersible</div>
+        <p class="product-desc">Submersible waste water pump with N-hydraulic. Self-cleaning impeller for raw sewage, solids-laden liquids and industrial effluent. Robust cast iron construction.</p>
+        <div class="product-specs">
+          <span class="product-spec-tag">Submersible</span>
+          <span class="product-spec-tag">Waste water</span>
+          <span class="product-spec-tag">To order</span>
+        </div>
+        <div class="product-actions">
+          <a href="contact.html" class="btn-enquire">Request price →</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-brand">Seepex</div>
+        <div class="product-name">BN Series — Progressive Cavity</div>
+        <p class="product-desc">Progressive cavity pump for gentle, pulsation-free transfer of viscous, shear-sensitive and abrasive media. Food-grade versions available. Widely used in wastewater treatment.</p>
+        <div class="product-specs">
+          <span class="product-spec-tag">Progressive cavity</span>
+          <span class="product-spec-tag">Viscous media</span>
+          <span class="product-spec-tag">To order</span>
+        </div>
+        <div class="product-actions">
+          <a href="contact.html" class="btn-enquire">Request price →</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-brand">Ebara</div>
+        <div class="product-name">3DP — Drainage Pump</div>
+        <p class="product-desc">Submersible drainage pump for clean and mildly contaminated water. Portable design for construction sites, flood control, basements and tanks. Auto-float switch available.</p>
+        <div class="product-specs">
+          <span class="product-spec-tag">Drainage</span>
+          <span class="product-spec-tag">Portable</span>
+          <span class="product-spec-tag">From stock</span>
+        </div>
+        <div class="product-actions">
+          <a href="contact.html" class="btn-enquire">Request price →</a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-brand">Homa</div>
+        <div class="product-name">AMS — Submersible Mixer</div>
+        <p class="product-desc">Submersible agitator pump for waste water treatment, biogas plants and mixing applications. Robust construction for continuous operation in harsh conditions.</p>
+        <div class="product-specs">
+          <span class="product-spec-tag">Submersible</span>
+          <span class="product-spec-tag">Agitator</span>
+          <span class="product-spec-tag">To order</span>
+        </div>
+        <div class="product-actions">
+          <a href="contact.html" class="btn-enquire">Request price →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="ft-inner">
+      <div>
+        <div class="ft-brand">IPG<em>.</em></div>
+        <p class="ft-sub">Industrial Pump Group Netherlands — brand-independent pump specialist since 2003. Concordiastraat 30, 1951 AS Velsen-Noord.</p>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Pumps</div>
+        <ul class="ft-links">
+          <li><a href="products.html#api">API Pumps</a></li>
+          <li><a href="products.html#multistage">Multistage Pumps</a></li>
+          <li><a href="products.html#progressive">Progressive Cavity</a></li>
+          <li><a href="products.html">All Pump Types</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Overhaul</div>
+        <ul class="ft-links">
+          <li><a href="overhaul.html#pump-overhaul">Pump Overhaul</a></li>
+          <li><a href="overhaul.html#sustainable">Sustainable &amp; Circular</a></li>
+          <li><a href="overhaul.html#preventive">Preventive Maintenance</a></li>
+          <li><a href="overhaul.html#onsite">On-Site Inspection</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Company</div>
+        <ul class="ft-links">
+          <li><a href="about.html">About IPG</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="webshop.html">Webshop</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">© 2024 Industrial Pump Group Netherlands B.V. · KvK 340 89 823 · VAT NL 8034.07.798.B01</span>
+      <div class="ft-social" aria-label="Social media">
+        <a href="https://www.linkedin.com/company/industrial-pump-group-nederland-b-v-/" target="_blank" rel="noopener noreferrer" aria-label="IPG on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/industrialpumps.nl" target="_blank" rel="noopener noreferrer" aria-label="IPG on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/industrialpumps.nl/" target="_blank" rel="noopener noreferrer" aria-label="IPG on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

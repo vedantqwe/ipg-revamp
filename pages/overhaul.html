@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pump Overhaul &amp; Maintenance Netherlands | ISO 9001 &amp; VCA** | IPG</title>
+  <meta name="description" content="Professional pump overhaul by IPG — ISO 9001 &amp; VCA** certified. All pump types overhauled: centrifugal, multistage, split case, progressive cavity. Sustainable alternative to replacement. Velsen-Noord." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.industrialpumps.nl/overhaul" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components/cursor.css" />
+  <link rel="stylesheet" href="../assets/css/components/nav.css" />
+  <link rel="stylesheet" href="../assets/css/components/hero.css" />
+  <link rel="stylesheet" href="../assets/css/components/process.css" />
+  <link rel="stylesheet" href="../assets/css/components/footer.css" />
+
+  <style>
+    /* ── Overhaul Services Grid ── */
+    .overhaul-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,.04);
+    }
+    .oh-card {
+      background: var(--chamber);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: background .3s;
+    }
+    .oh-card:hover { background: var(--steel); }
+    .oh-card-bar { width: 2rem; height: 3px; background: var(--kinetic); }
+    .oh-card-ttl { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 700; color: var(--white); letter-spacing: -.01em; }
+    .oh-card-txt { font-size: .86rem; line-height: 1.75; color: var(--cloud); font-weight: 300; }
+    .oh-card-tag {
+      display: inline-block;
+      font-family: var(--ff-mono);
+      font-size: .6rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--kinetic);
+      border: 1px solid rgba(255,199,44,.25);
+      padding: .25rem .7rem;
+      align-self: flex-start;
+    }
+
+    /* ── Pump Types We Overhaul ── */
+    .pump-types-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(4,6,10,.08);
+    }
+    .pt-card {
+      background: var(--vapor);
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+    .pt-card-num { font-family: var(--ff-mono); font-size: .6rem; letter-spacing: .2em; color: var(--exhaust); }
+    .pt-card-name { font-family: var(--ff-display); font-size: .95rem; font-weight: 700; color: var(--void); letter-spacing: -.01em; }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: var(--max-w); margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .faq-q-text {
+      font-family: var(--ff-display);
+      font-size: clamp(.95rem, 1.5vw, 1.15rem);
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: -.01em;
+    }
+    .faq-icon {
+      width: 1.6rem; height: 1.6rem;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      color: var(--kinetic);
+      transition: transform .25s, background .2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--kinetic); color: var(--void); }
+    .faq-a {
+      font-size: .9rem;
+      line-height: 1.75;
+      color: var(--cloud);
+      font-weight: 300;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+    }
+    .faq-item.open .faq-a { max-height: 400px; padding-bottom: 1.5rem; }
+
+    /* ── CTA banner ── */
+    .oh-cta {
+      background: var(--kinetic);
+      padding: var(--section-py) var(--pad-x);
+      text-align: center;
+    }
+    .oh-cta-inner { max-width: 48ch; margin: 0 auto; }
+    .oh-cta-ttl { font-family: var(--ff-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; letter-spacing: -.03em; color: var(--void); line-height: 1; margin-bottom: 1.2rem; }
+    .oh-cta-txt { font-size: .95rem; line-height: 1.7; color: rgba(4,6,10,.7); margin-bottom: 2rem; }
+    .oh-cta-btn {
+      display: inline-flex; align-items: center; gap: .7rem;
+      background: var(--void); color: var(--white);
+      font-family: var(--ff-mono); font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700;
+      padding: 1rem 2rem;
+      transition: opacity .2s;
+    }
+    .oh-cta-btn:hover { opacity: .85; }
+    .oh-cta-btn::after { content: '→'; }
+
+    @media(max-width:1024px) { .overhaul-grid { grid-template-columns: 1fr 1fr; } .pump-types-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:640px) { .overhaul-grid, .pump-types-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div id="cur" aria-hidden="true"></div>
+  <div id="cur-r" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-topbar">
+      <div class="nav-topbar-inner">
+        <ul class="nav-usps" aria-label="Key benefits">
+          <li><i class="fas fa-circle-check" aria-hidden="true"></i><span data-nl="Gratis advies">Free advice</span></li>
+          <li><i class="fas fa-truck-fast" aria-hidden="true"></i><span data-nl="Snelle levering">Fast delivery</span></li>
+          <li><i class="fas fa-headset" aria-hidden="true"></i><span data-nl="24/7 technische support">24/7 technical support</span></li>
+          <li><i class="fas fa-award" aria-hidden="true"></i><span data-nl="ISO 9001 &amp; VCA** gecertificeerd">ISO 9001 &amp; VCA** certified</span></li>
+        </ul>
+        <div class="nav-topbar-right">
+          <div class="nav-socials" aria-label="Social media">
+            <a href="https://www.linkedin.com/company/industrial-pump-group-nederland-b-v-/" target="_blank" rel="noopener noreferrer" aria-label="IPG on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/industrialpumps.nl" target="_blank" rel="noopener noreferrer" aria-label="IPG on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/industrialpumps.nl/" target="_blank" rel="noopener noreferrer" aria-label="IPG on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          </div>
+          <div class="lang-switcher" role="group" aria-label="Language selection">
+            <button class="lang-btn" data-lang-target="nl" aria-label="Switch to Dutch">NL</button>
+            <span class="lang-sep" aria-hidden="true">|</span>
+            <button class="lang-btn active" data-lang-target="en" aria-label="Switch to English">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-main">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo" aria-label="Industrial Pump Group — Home">
+          <img src="https://industrialpumps.nl/Files/Images/Structure/IPG-Logo.png" alt="IPG Industrial Pump Group" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <span class="nav-logo-text" style="display:none;">IPG<em>.</em></span>
+        </a>
+        <ul class="nav-links">
+          <li class="has-mega" data-mega="pumps"><a href="products.html"><span data-nl="Pompen">Pumps</span> <span class="nav-arrow" aria-hidden="true"></span></a></li>
+          <li class="has-mega" data-mega="overhaul"><a href="overhaul.html"><span data-nl="Revisie">Overhaul</span> <span class="nav-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="webshop.html"><span data-nl="Webshop">Webshop</span></a></li>
+          <li class="has-mega" data-mega="more"><a href="about.html"><span data-nl="Meer IPG">More IPG</span> <span class="nav-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="contact.html"><span data-nl="Contact">Contact</span></a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="tel:0251222566" class="nav-phone" aria-label="Call (0251) 222 566">
+            <span class="nav-phone-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></span>
+            <span class="nav-phone-text"><span class="nav-phone-num">(0251) 222 566</span><span class="nav-phone-sub" data-nl="Beschikbaar tot 17:00 uur">Available until 05:00 PM</span></span>
+          </a>
+          <a href="contact.html" class="nav-cta" data-nl="Offerte">Quotation</a>
+        </div>
+      </div>
+    </div>
+    <div class="mega-menu" id="mega-pumps" role="region" aria-label="Pumps navigation"><div class="mega-inner"><div class="mega-col"><div class="mega-col-hdr">Segments</div><ul class="mega-list"><li><a href="industries.html#agro">Agro</a></li><li><a href="industries.html#chemical">Chemical industry</a></li><li><a href="industries.html#oil-gas">Oil and gas industry</a></li><li><a href="industries.html#metal">Metal industry</a></li><li><a href="industries.html#water">Water treatment</a></li></ul><a href="industries.html" class="mega-all">All Segments</a></div><div class="mega-col"><div class="mega-col-hdr">Applications</div><ul class="mega-list"><li><a href="products.html#boiler">Boiler feed</a></li><li><a href="products.html#cooling">Cooling water</a></li><li><a href="products.html#drainage">Drainage</a></li><li><a href="products.html#fire">Fire fight</a></li><li><a href="products.html#waste">Waste water</a></li></ul><a href="products.html" class="mega-all">All applications</a></div><div class="mega-col"><div class="mega-col-hdr">Pump Types</div><ul class="mega-list"><li><a href="products.html#api">API pumps</a></li><li><a href="products.html#close-coupled">Close-coupled pumps</a></li><li><a href="products.html#multistage">Multistage pumps</a></li><li><a href="products.html#vertical">Vertical turbine pumps</a></li><li><a href="products.html#progressive">Progressive Cavity Pumps</a></li></ul><a href="products.html" class="mega-all">All pump types</a></div><div class="mega-col"><div class="mega-col-hdr">Manufacturers</div><ul class="mega-list"><li><a href="products.html#saer">SAER</a></li><li><a href="products.html#lowara">Lowara</a></li><li><a href="products.html#flygt">Flygt</a></li><li><a href="products.html#ebara">Ebara</a></li><li><a href="products.html#homa">Homa</a></li><li><a href="xylem.html">Xylem (Flygt · Lowara · Godwin)</a></li></ul><a href="products.html" class="mega-all">All manufacturers</a></div></div></div>
+    <div class="mega-menu" id="mega-overhaul" role="region" aria-label="Overhaul navigation"><div class="mega-inner"><div class="mega-col"><div class="mega-col-hdr">Overhaul by IPG</div><ul class="mega-list"><li><a href="overhaul.html#pump-overhaul">Pump overhaul</a></li><li><a href="overhaul.html#sustainable">Sustainable and circular</a></li><li><a href="overhaul.html#preventive">Preventive maintenance</a></li><li><a href="overhaul.html#onsite">On-site inspection</a></li><li><a href="about.html">About IPG</a></li></ul><a href="overhaul.html" class="mega-all">See all overhaul options</a></div><div class="mega-col"><div class="mega-col-hdr">Overhaul To</div><ul class="mega-list"><li><a href="overhaul.html#api">API pumps</a></li><li><a href="overhaul.html#boiler">Boiler feed pumps</a></li><li><a href="overhaul.html#chemical">Chemical standard pumps</a></li><li><a href="overhaul.html#cooling">Cooling water pumps</a></li><li><a href="overhaul.html#mixed">Mixed flow pumps</a></li></ul></div><div class="mega-col"><div class="mega-col-hdr">Overhaul To</div><ul class="mega-list"><li><a href="overhaul.html#progressive">Progressive Cavity Pumps</a></li><li><a href="overhaul.html#split">Split case pumps</a></li><li><a href="overhaul.html#vertical">Vertical turbine pumps</a></li><li><a href="overhaul.html#water">Water standard pumps</a></li></ul></div><div class="mega-col mega-img-col"><div class="mega-img-placeholder">IPG</div></div></div></div>
+    <div class="mega-menu" id="mega-more" role="region" aria-label="More IPG navigation"><div class="mega-inner mega-inner--narrow"><div class="mega-col"><div class="mega-col-hdr">More IPG</div><ul class="mega-list"><li><a href="about.html">About IPG</a></li><li><a href="about.html#certificates">Certificates</a></li><li><a href="about.html#pump-school">Pump School</a></li><li><a href="sustainability.html">Sustainability</a></li></ul></div><div class="mega-col"><div class="mega-col-hdr">Quick Links</div><ul class="mega-list"><li><a href="contact.html">Request a quote</a></li><li><a href="overhaul.html">Pump overhaul</a></li><li><a href="webshop.html">Webshop</a></li><li><a href="contact.html">Download brochure</a></li></ul></div></div></div>
+  </nav>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div style="max-width:var(--max-w);margin:0 auto;">
+      <div class="page-hero-eye">VCA** &amp; ISO 9001 Certified</div>
+      <h1 class="page-hero-ttl">Pump<br>Overhaul</h1>
+      <p class="page-hero-dsc">Professional overhaul of all pump types by certified IPG specialists. More than 30 years of experience. Free quote within 24 hours.</p>
+    </div>
+  </div>
+
+  <!-- Overhaul services overview -->
+  <section class="industries" id="pump-overhaul" aria-labelledby="oh-heading">
+    <div class="sec-hdr rv">
+      <div>
+        <div class="sec-eye">Our Overhaul Services</div>
+        <h2 class="sec-ttl" id="oh-heading">Overhaul<br>by IPG</h2>
+      </div>
+      <p class="sec-dsc">Complete overhaul solutions — from full dismantling and rebuild to on-site inspection and preventive maintenance programs.</p>
+    </div>
+    <div class="overhaul-grid">
+      <div class="oh-card rv" id="pump-overhaul-card">
+        <div class="oh-card-bar"></div>
+        <span class="oh-card-tag">Full Service</span>
+        <div class="oh-card-ttl">Pump Overhaul</div>
+        <p class="oh-card-txt">Complete disassembly, inspection, parts replacement and rebuild of your pump to original or better-than-original condition. All work is fully documented with a revision report. Applicable to all major pump types and brands.</p>
+      </div>
+      <div class="oh-card rv d1" id="sustainable">
+        <div class="oh-card-bar"></div>
+        <span class="oh-card-tag">Circular Economy</span>
+        <div class="oh-card-ttl">Sustainable &amp; Circular</div>
+        <p class="oh-card-txt">Overhaul is the most sustainable option. Restoring a pump to full performance uses a fraction of the energy and materials of manufacturing a new one. IPG's circular approach helps reduce your environmental footprint without compromising reliability.</p>
+      </div>
+      <div class="oh-card rv d2" id="preventive">
+        <div class="oh-card-bar"></div>
+        <span class="oh-card-tag">Maintenance Program</span>
+        <div class="oh-card-ttl">Preventive Maintenance</div>
+        <p class="oh-card-txt">Planned maintenance prevents unplanned failures. IPG offers tailored preventive maintenance contracts covering inspection intervals, wear monitoring, seal checks and lubrication schedules — keeping your pumps running without unplanned downtime.</p>
+      </div>
+      <div class="oh-card rv" id="onsite">
+        <div class="oh-card-bar"></div>
+        <span class="oh-card-tag">On Location</span>
+        <div class="oh-card-ttl">On-Site Inspection</div>
+        <p class="oh-card-txt">IPG's technicians come to your facility for on-site pump inspection, vibration analysis, performance measurement and minor repairs. Reduces transport time and cost, and minimises production downtime.</p>
+      </div>
+      <div class="oh-card rv d1">
+        <div class="oh-card-bar"></div>
+        <span class="oh-card-tag">Component Service</span>
+        <div class="oh-card-ttl">Motor Rewinding</div>
+        <p class="oh-card-txt">Electric motor rewinding as part of the overhaul process. Burned-out or degraded windings restored to specification. Tested and certified before reinstallation. Saves the cost of a new motor unit.</p>
+      </div>
+      <div class="oh-card rv d2">
+        <div class="oh-card-bar"></div>
+        <span class="oh-card-tag">Spare Parts</span>
+        <div class="oh-card-ttl">Parts Supply</div>
+        <p class="oh-card-txt">OEM and compatible spare parts for all major pump brands. Impellers, seals, bearings, shafts, wear rings and more. Fast delivery from stock. We source the right parts for your pump — whatever the brand or age.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overhaul process steps -->
+  <section class="process" aria-labelledby="process-oh-heading">
+    <div class="process-inner">
+      <div class="sec-eye rv" style="color:var(--precision)">How It Works</div>
+      <h2 class="sec-ttl rv" id="process-oh-heading" style="margin-top:.5rem;max-width:14ch;">The Overhaul<br>Process</h2>
+      <div class="process-steps">
+        <div class="p-step">
+          <div class="p-step-n">01</div>
+          <div class="p-step-t">Intake &amp; Inspection</div>
+          <p class="p-step-d">Your pump arrives at our workshop. We record current condition, measure performance against specifications, and document all visible wear and damage before disassembly.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-step-n">02</div>
+          <div class="p-step-t">Complete Disassembly</div>
+          <p class="p-step-d">Full disassembly by certified technicians. Every component is cleaned, measured against tolerances and assessed for reuse or replacement. A detailed work order is prepared.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-step-n">03</div>
+          <div class="p-step-t">Repair &amp; Replace</div>
+          <p class="p-step-d">Worn components are replaced with OEM or equivalent parts. Impellers balanced. Shafts straightened or replaced. Seals and bearings renewed. Motor rewound if required.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-step-n">04</div>
+          <div class="p-step-t">Test &amp; Document</div>
+          <p class="p-step-d">After reassembly, the pump is performance-tested. Flow rate, pressure and efficiency verified. A full revision report — including all measurements and replaced parts — is issued.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pump types we overhaul -->
+  <section class="industries" aria-labelledby="pt-heading" style="padding-top:0;">
+    <div class="sec-hdr rv">
+      <div>
+        <div class="sec-eye">Applicable To</div>
+        <h2 class="sec-ttl" id="pt-heading">Pump Types<br>We Overhaul</h2>
+      </div>
+      <p class="sec-dsc">We overhaul all major pump types, regardless of brand — from standard centrifugal to specialist API and progressive cavity pumps.</p>
+    </div>
+    <div class="pump-types-grid rv">
+      <div class="pt-card" id="api"><div class="pt-card-num">01</div><div class="pt-card-name">API Pumps</div></div>
+      <div class="pt-card" id="boiler"><div class="pt-card-num">02</div><div class="pt-card-name">Boiler Feed Pumps</div></div>
+      <div class="pt-card" id="chemical"><div class="pt-card-num">03</div><div class="pt-card-name">Chemical Standard Pumps</div></div>
+      <div class="pt-card" id="cooling"><div class="pt-card-num">04</div><div class="pt-card-name">Cooling Water Pumps</div></div>
+      <div class="pt-card" id="mixed"><div class="pt-card-num">05</div><div class="pt-card-name">Mixed Flow Pumps</div></div>
+      <div class="pt-card" id="progressive"><div class="pt-card-num">06</div><div class="pt-card-name">Progressive Cavity Pumps</div></div>
+      <div class="pt-card" id="split"><div class="pt-card-num">07</div><div class="pt-card-name">Split Case Pumps</div></div>
+      <div class="pt-card" id="vertical"><div class="pt-card-num">08</div><div class="pt-card-name">Vertical Turbine Pumps</div></div>
+      <div class="pt-card" id="water"><div class="pt-card-num">09</div><div class="pt-card-name">Water Standard Pumps</div></div>
+      <div class="pt-card"><div class="pt-card-num">10</div><div class="pt-card-name">Multistage Pumps</div></div>
+      <div class="pt-card"><div class="pt-card-num">11</div><div class="pt-card-name">Submersible Pumps</div></div>
+      <div class="pt-card"><div class="pt-card-num">12</div><div class="pt-card-name">All Other Types</div></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="industries" aria-labelledby="faq-heading" style="padding-top:0;">
+    <div class="sec-hdr rv">
+      <div>
+        <div class="sec-eye">Questions &amp; Answers</div>
+        <h2 class="sec-ttl" id="faq-heading">Frequently<br>Asked</h2>
+      </div>
+      <p class="sec-dsc">Common questions about IPG's pump overhaul services.</p>
+    </div>
+    <div class="faq-list rv">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q-text">How long does a pump overhaul take?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">The duration depends on pump size, type and extent of wear. A standard centrifugal pump overhaul typically takes 3–10 working days. We will always confirm a realistic lead time after initial inspection and provide updates throughout the process.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q-text">Do you provide a warranty on overhauled pumps?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Yes. IPG provides a warranty on all overhaul work and replacement parts. The warranty period and terms depend on the pump type and service performed — these will be clearly stated in your revision report and invoice.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q-text">Can you overhaul pumps from all brands?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Yes. IPG is brand-independent. We overhaul pumps from SAER, Lowara, Grundfos, Flygt, Ebara, Homa, Seepex, Netzsch, Goulds (ITT), Sulzer, KSB, Wilo and many other manufacturers. If you have an unusual brand, contact us — we will source the parts.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q-text">Is it cheaper to overhaul or buy a new pump?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">In most cases, a professional overhaul is significantly more cost-effective than a new pump — typically 30–60% of the replacement cost, depending on the pump type and condition. It also has a much lower environmental impact. We will give you an honest assessment after inspection.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="faq-q-text">Do you offer on-site overhaul services?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Yes. IPG offers on-site inspection and repair services. Our technicians come to your facility for initial assessment, vibration measurement, and minor repairs. For major overhauls, the pump is typically collected and brought to our workshop for the full process.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="oh-cta">
+    <div class="oh-cta-inner">
+      <h2 class="oh-cta-ttl">Have Your Pump Overhauled</h2>
+      <p class="oh-cta-txt">Send us details about your pump — type, brand, symptoms. We'll respond with a free quote within 24 hours.</p>
+      <a href="contact.html" class="oh-cta-btn">Request a Free Quote</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="ft-inner">
+      <div>
+        <div class="ft-brand">IPG<em>.</em></div>
+        <p class="ft-sub">Industrial Pump Group Netherlands — brand-independent pump specialist since 2003. Concordiastraat 30, 1951 AS Velsen-Noord.</p>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Pumps</div>
+        <ul class="ft-links">
+          <li><a href="products.html#api">API Pumps</a></li>
+          <li><a href="products.html#multistage">Multistage Pumps</a></li>
+          <li><a href="products.html#progressive">Progressive Cavity</a></li>
+          <li><a href="products.html">All Pump Types</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Overhaul</div>
+        <ul class="ft-links">
+          <li><a href="overhaul.html#pump-overhaul">Pump Overhaul</a></li>
+          <li><a href="overhaul.html#sustainable">Sustainable &amp; Circular</a></li>
+          <li><a href="overhaul.html#preventive">Preventive Maintenance</a></li>
+          <li><a href="overhaul.html#onsite">On-Site Inspection</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Company</div>
+        <ul class="ft-links">
+          <li><a href="about.html">About IPG</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="webshop.html">Webshop</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">© 2024 Industrial Pump Group Netherlands B.V. · KvK 340 89 823 · VAT NL 8034.07.798.B01</span>
+      <div class="ft-social" aria-label="Social media">
+        <a href="https://www.linkedin.com/company/industrial-pump-group-nederland-b-v-/" target="_blank" rel="noopener noreferrer" aria-label="IPG on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/industrialpumps.nl" target="_blank" rel="noopener noreferrer" aria-label="IPG on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/industrialpumps.nl/" target="_blank" rel="noopener noreferrer" aria-label="IPG on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* FAQ accordion */
+      document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+          document.querySelectorAll('.faq-q').forEach(b => b.setAttribute('aria-expanded', 'false'));
+          if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

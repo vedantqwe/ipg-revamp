@@ -1,0 +1,123 @@
+/* ============================================================
+   IPG REVAMP — Footer
+   ============================================================ */
+
+.footer {
+  background: var(--void);
+  padding: 4rem var(--pad-x) 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ft-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ft-brand {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.9rem;
+  font-variation-settings: var(--vf-display);
+}
+.ft-brand em {
+  color: var(--kinetic);
+  font-style: normal;
+}
+
+.ft-sub {
+  font-size: 0.85rem;
+  color: var(--exhaust);
+  line-height: 1.7;
+  font-weight: 400;
+  max-width: 26ch;
+  font-variation-settings: var(--vf-body);
+}
+
+.ft-col-ttl {
+  font-family: var(--ff-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--exhaust);
+  margin-bottom: 1.4rem;
+  font-variation-settings: 'wght' 600, 'opsz' var(--vf-opsz-micro);
+}
+
+.ft-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.ft-links a {
+  font-size: 0.9rem;
+  color: var(--cloud);
+  font-weight: 400;
+  font-variation-settings: 'wght' 400, 'opsz' var(--vf-opsz-body);
+  transition: color 0.2s, var(--font-transition);
+}
+.ft-links a:hover {
+  color: var(--white);
+  font-variation-settings: 'wght' 600, 'opsz' var(--vf-opsz-body);
+}
+
+.ft-bot {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-top: 1.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ft-copy {
+  font-family: var(--ff-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--exhaust);
+  text-transform: uppercase;
+}
+
+/* Social icons in footer */
+.ft-social {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ft-social a {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: var(--exhaust);
+  font-size: 0.75rem;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.ft-social a:hover {
+  color: var(--void);
+  background: var(--kinetic);
+  border-color: var(--kinetic);
+}
+
+@media (max-width: 1024px) {
+  .ft-inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .ft-inner { grid-template-columns: 1fr; }
+}

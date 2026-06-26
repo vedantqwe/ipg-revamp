@@ -1,0 +1,33 @@
+/* ============================================================
+   IPG REVAMP — Ticker / Marquee Strip
+   ============================================================ */
+
+.ticker {
+  background: var(--kinetic);
+  overflow: hidden;
+  padding: 0.7rem 0;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: tick 28s linear infinite;
+  width: max-content;
+}
+
+.ticker-track span {
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--void);
+  font-variation-settings: 'wght' 600, 'opsz' var(--vf-opsz-micro);
+}
+
+.ticker-dot { opacity: 0.4; }
+
+@keyframes tick {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}

@@ -1,0 +1,117 @@
+/* ============================================================
+   IPG REVAMP — Design Tokens v2
+   Full 20-colour palette with semantic mapping.
+   All spacing, type and motion constants derive from here.
+   ============================================================ */
+
+:root {
+  /* ─── Raw palette ──────────────────────────────────────────
+     Every colour in the design system, named by hue/value.
+  ──────────────────────────────────────────────────────────── */
+
+  /* Darks / navies */
+  --c-navy-deep:    #0F0F2F;   /* Deep Navy       — primary dark bg    */
+  --c-blue-deep:    #0A2463;   /* Deep Blue       — secondary dark     */
+  --c-charcoal:     #293241;   /* Deep Charcoal   — card dark surfaces */
+
+  /* Blues */
+  --c-blue-stone:   #3D5A80;   /* Stonewall Blue  — mid-tone           */
+  --c-blue-std:     #3E92CC;   /* Standard Blue   — interactive/links  */
+  --c-blue-light:   #98C1D9;   /* Light Blue      — secondary accent   */
+  --c-blue-pale:    #E0FBFC;   /* Pale Azure      — light bg highlight */
+  --c-cyan:         #9BF6FF;   /* Light Cyan      — hover glow         */
+
+  /* Yellows / oranges */
+  --c-yellow-bright:#FFCA3A;   /* Bright Yellow   — primary CTA        */
+  --c-orange:       #F8961E;   /* Orange-Yellow   — CTA hover          */
+  --c-yellow-light: #FDFFB6;   /* Light Yellow    — subtle highlight   */
+
+  /* Warm neutrals */
+  --c-brown:        #DDA15E;   /* Light Brown     — warm accent        */
+  --c-green-forest: #283618;   /* Forest Green    — sustainability     */
+  --c-beige:        #EFEFD0;   /* Beige           — warm light bg      */
+
+  /* Light neutrals */
+  --c-white:        #FFFFFF;
+  --c-off-white:    #F1FAEE;   /* Off-White       — light section bg   */
+  --c-grey-light:   #EEF0F2;   /* Light Grey      — alt light bg       */
+  --c-grey-light2:  #EAF2EF;   /* Light Grey 2    — cards on light     */
+  --c-grey-f0:      #F0F0F0;   /* Near-white      — subtle dividers    */
+  --c-grey-mid:     #D8D8D8;   /* Medium Grey     — borders            */
+
+  /* Alert */
+  --c-red:          #FB3640;   /* Red Accent      — errors / urgency   */
+
+  /* ─── Semantic tokens ─────────────────────────────────────
+     These are the tokens referenced in component files.
+     Change only here to retheme the whole site.
+  ──────────────────────────────────────────────────────────── */
+
+  /* Page skeleton */
+  --void:         var(--c-navy-deep);    /* body dark bg                 */
+  --chamber:      var(--c-charcoal);     /* dark card / section          */
+  --steel:        var(--c-blue-stone);   /* hover state on dark surfaces */
+  --surface-dark: var(--c-blue-deep);    /* deepest dark accent          */
+
+  /* Accent / CTA */
+  --kinetic:      var(--c-yellow-bright); /* primary CTA / accent        */
+  --kinetic-dk:   var(--c-orange);        /* CTA hover                   */
+  --kinetic-lt:   var(--c-yellow-light);  /* subtle yellow bg            */
+
+  /* Interactive */
+  --precision:    var(--c-blue-std);     /* links, eyebrows, labels      */
+  --precision-lt: var(--c-blue-light);   /* lighter interactive          */
+
+  /* Light section palette */
+  --vapor:        var(--c-off-white);    /* light section bg             */
+  --cloud-bg:     var(--c-blue-pale);    /* pale azure sections          */
+  --grey-bg:      var(--c-grey-light);   /* grey section bg              */
+  --beige-bg:     var(--c-beige);        /* warm light section           */
+
+  /* Text */
+  --white:        var(--c-white);
+  --cloud:        var(--c-blue-light);   /* body text on dark            */
+  --exhaust:      var(--c-blue-stone);   /* secondary/tertiary text dark */
+  --exhaust-lt:   #5a6a7a;              /* tertiary text on light       */
+
+  /* Borders */
+  --border-dark:  rgba(255, 255, 255, 0.07);
+  --border-light: rgba(10, 36, 99, 0.10);
+  --border-mid:   var(--c-grey-mid);
+
+  /* Special */
+  --alert:        var(--c-red);
+  --warm:         var(--c-brown);
+  --eco:          var(--c-green-forest);
+
+  /* ─── Type families ───────────────────────────────────────── */
+  --ff-display: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ff-body:    "Inter", system-ui, -apple-system, sans-serif;
+  --ff-mono:    ui-monospace, "Courier New", monospace;
+
+  /* ─── Inter Variable Font axes ──────────────────────────────
+     Inter: wght 100–900, opsz 14–32
+  ──────────────────────────────────────────────────────────── */
+  --vf-opsz-micro:   14;
+  --vf-opsz-small:   16;
+  --vf-opsz-body:    18;
+  --vf-opsz-large:   24;
+  --vf-opsz-display: 32;
+
+  --vf-body:    'wght' 400, 'opsz' 18;
+  --vf-medium:  'wght' 500, 'opsz' 18;
+  --vf-label:   'wght' 500, 'opsz' 14;
+  --vf-strong:  'wght' 700, 'opsz' 20;
+  --vf-display: 'wght' 900, 'opsz' 32;
+
+  --font-transition: font-variation-settings 0.25s ease, font-weight 0.25s ease;
+
+  /* ─── Spacing ────────────────────────────────────────────── */
+  --pad-x:      clamp(1.5rem, 5vw, 5rem);
+  --max-w:      1400px;
+  --section-py: clamp(5rem, 12vh, 10rem);
+
+  /* ─── Motion ─────────────────────────────────────────────── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}

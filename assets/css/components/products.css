@@ -1,0 +1,84 @@
+/* ============================================================
+   IPG REVAMP — Products Section
+   ============================================================ */
+
+.products {
+  background: var(--vapor);
+  color: var(--void);
+  padding: var(--section-py) var(--pad-x);
+}
+
+.prod-grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(4, 6, 10, 0.08);
+}
+
+.prod-card {
+  background: var(--vapor);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  transition: background 0.3s;
+}
+.prod-card:hover { background: #E6EAF0; }
+
+/* First card spans full width with 2-col interior */
+.prod-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.prod-name {
+  font-family: var(--ff-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--void);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wght' 700, 'opsz' var(--vf-opsz-display);
+  transition: var(--font-transition);
+}
+.prod-card:hover .prod-name {
+  font-variation-settings: 'wght' 800, 'opsz' var(--vf-opsz-display);
+}
+
+.prod-name-sm {
+  font-family: var(--ff-display);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--void);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wght' 700, 'opsz' var(--vf-opsz-large);
+  transition: var(--font-transition);
+}
+.prod-card:hover .prod-name-sm {
+  font-variation-settings: 'wght' 800, 'opsz' var(--vf-opsz-large);
+}
+
+.prod-dsc {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #3A5060;
+  font-weight: 400;
+  max-width: 38ch;
+  font-variation-settings: var(--vf-body);
+}
+
+@media (max-width: 1024px) {
+  .prod-card.wide { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 640px) {
+  .prod-grid { grid-template-columns: 1fr; }
+  .prod-card.wide { grid-column: auto; }
+}

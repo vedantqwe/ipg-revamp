@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Pump Solutions by Sector | Agro, Chemical, Oil &amp; Gas | IPG Netherlands</title>
+  <meta name="description" content="Pump solutions for every sector: Agro, Chemical industry, Oil &amp; Gas, Metal industry, Water treatment and more. Brand-independent pump specialist since 2003. ISO 9001 certified." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.industrialpumps.nl/industries" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components/cursor.css" />
+  <link rel="stylesheet" href="../assets/css/components/nav.css" />
+  <link rel="stylesheet" href="../assets/css/components/hero.css" />
+  <link rel="stylesheet" href="../assets/css/components/industries.css" />
+  <link rel="stylesheet" href="../assets/css/components/footer.css" />
+
+  <style>
+    /* Extended industry detail cards */
+    .ind-detail-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: rgba(255,255,255,.04);
+    }
+    .ind-detail-card {
+      background: var(--chamber);
+      padding: 3.5rem var(--pad-x);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+      transition: background .3s;
+    }
+    .ind-detail-card:hover { background: var(--steel); }
+    .ind-detail-card-hd { position: sticky; top: 8rem; }
+    .ind-num-lg { font-family:var(--ff-display); font-size: 5rem; font-weight:900; color:rgba(255,255,255,.06); letter-spacing:-.05em; line-height:1; margin-bottom:.5rem; }
+    .ind-name-lg { font-family:var(--ff-display); font-size:clamp(2rem,3.5vw,3.5rem); font-weight:700; letter-spacing:-.025em; line-height:1; }
+    .ind-detail-body { font-size:.9rem; line-height:1.75; color:var(--cloud); font-weight:300; }
+    .ind-detail-body p { margin-bottom:1rem; }
+    .ind-app-list { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.5rem; }
+    .ind-app-tag { font-family:var(--ff-mono); font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:var(--precision); border:1px solid rgba(75,141,184,.25); padding:.25rem .7rem; }
+
+    @media(max-width:1024px){
+      .ind-detail-card { grid-template-columns:1fr; gap:2rem; }
+      .ind-detail-card-hd { position:static; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cur" aria-hidden="true"></div>
+  <div id="cur-r" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-topbar">
+      <div class="nav-topbar-inner">
+        <ul class="nav-usps" aria-label="Key benefits">
+          <li><i class="fas fa-circle-check" aria-hidden="true"></i><span data-nl="Gratis advies">Free advice</span></li>
+          <li><i class="fas fa-truck-fast" aria-hidden="true"></i><span data-nl="Snelle levering">Fast delivery</span></li>
+          <li><i class="fas fa-headset" aria-hidden="true"></i><span data-nl="24/7 technische support">24/7 technical support</span></li>
+          <li><i class="fas fa-award" aria-hidden="true"></i><span data-nl="ISO 9001 &amp; VCA** gecertificeerd">ISO 9001 &amp; VCA** certified</span></li>
+        </ul>
+        <div class="nav-topbar-right">
+          <div class="nav-socials" aria-label="Social media">
+            <a href="https://www.linkedin.com/company/industrial-pump-group-nederland-b-v-/" target="_blank" rel="noopener noreferrer" aria-label="IPG on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/industrialpumps.nl" target="_blank" rel="noopener noreferrer" aria-label="IPG on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/industrialpumps.nl/" target="_blank" rel="noopener noreferrer" aria-label="IPG on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+          </div>
+          <div class="lang-switcher" role="group" aria-label="Language selection">
+            <button class="lang-btn" data-lang-target="nl" aria-label="Switch to Dutch">NL</button>
+            <span class="lang-sep" aria-hidden="true">|</span>
+            <button class="lang-btn active" data-lang-target="en" aria-label="Switch to English">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-main">
+      <div class="nav-inner">
+        <a href="../index.html" class="nav-logo" aria-label="Industrial Pump Group — Home">
+          <img src="https://industrialpumps.nl/Files/Images/Structure/IPG-Logo.png" alt="IPG Industrial Pump Group" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <span class="nav-logo-text" style="display:none;">IPG<em>.</em></span>
+        </a>
+        <ul class="nav-links">
+          <li class="has-mega" data-mega="pumps"><a href="products.html"><span data-nl="Pompen">Pumps</span> <span class="nav-arrow" aria-hidden="true"></span></a></li>
+          <li class="has-mega" data-mega="overhaul"><a href="overhaul.html"><span data-nl="Revisie">Overhaul</span> <span class="nav-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="webshop.html"><span data-nl="Webshop">Webshop</span></a></li>
+          <li class="has-mega" data-mega="more"><a href="about.html"><span data-nl="Meer IPG">More IPG</span> <span class="nav-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="contact.html"><span data-nl="Contact">Contact</span></a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="tel:0251222566" class="nav-phone" aria-label="Call (0251) 222 566">
+            <span class="nav-phone-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></span>
+            <span class="nav-phone-text"><span class="nav-phone-num">(0251) 222 566</span><span class="nav-phone-sub" data-nl="Beschikbaar tot 17:00 uur">Available until 05:00 PM</span></span>
+          </a>
+          <a href="contact.html" class="nav-cta" data-nl="Offerte">Quotation</a>
+        </div>
+      </div>
+    </div>
+    <div class="mega-menu" id="mega-pumps" role="region" aria-label="Pumps navigation"><div class="mega-inner"><div class="mega-col"><div class="mega-col-hdr">Segments</div><ul class="mega-list"><li><a href="industries.html#agro">Agro</a></li><li><a href="industries.html#chemical">Chemical industry</a></li><li><a href="industries.html#oil-gas">Oil and gas industry</a></li><li><a href="industries.html#metal">Metal industry</a></li><li><a href="industries.html#water">Water treatment</a></li></ul><a href="industries.html" class="mega-all">All Segments</a></div><div class="mega-col"><div class="mega-col-hdr">Applications</div><ul class="mega-list"><li><a href="products.html#boiler">Boiler feed</a></li><li><a href="products.html#cooling">Cooling water</a></li><li><a href="products.html#drainage">Drainage</a></li><li><a href="products.html#fire">Fire fight</a></li><li><a href="products.html#waste">Waste water</a></li></ul><a href="products.html" class="mega-all">All applications</a></div><div class="mega-col"><div class="mega-col-hdr">Pump Types</div><ul class="mega-list"><li><a href="products.html#api">API pumps</a></li><li><a href="products.html#close-coupled">Close-coupled pumps</a></li><li><a href="products.html#multistage">Multistage pumps</a></li><li><a href="products.html#vertical">Vertical turbine pumps</a></li><li><a href="products.html#progressive">Progressive Cavity Pumps</a></li></ul><a href="products.html" class="mega-all">All pump types</a></div><div class="mega-col"><div class="mega-col-hdr">Manufacturers</div><ul class="mega-list"><li><a href="products.html#saer">SAER</a></li><li><a href="products.html#lowara">Lowara</a></li><li><a href="products.html#flygt">Flygt</a></li><li><a href="products.html#ebara">Ebara</a></li><li><a href="products.html#homa">Homa</a></li><li><a href="xylem.html">Xylem (Flygt · Lowara · Godwin)</a></li></ul><a href="products.html" class="mega-all">All manufacturers</a></div></div></div>
+    <div class="mega-menu" id="mega-overhaul" role="region" aria-label="Overhaul navigation"><div class="mega-inner"><div class="mega-col"><div class="mega-col-hdr">Overhaul by IPG</div><ul class="mega-list"><li><a href="overhaul.html#pump-overhaul">Pump overhaul</a></li><li><a href="overhaul.html#sustainable">Sustainable and circular</a></li><li><a href="overhaul.html#preventive">Preventive maintenance</a></li><li><a href="overhaul.html#onsite">On-site inspection</a></li><li><a href="about.html">About IPG</a></li></ul><a href="overhaul.html" class="mega-all">See all overhaul options</a></div><div class="mega-col"><div class="mega-col-hdr">Overhaul To</div><ul class="mega-list"><li><a href="overhaul.html#api">API pumps</a></li><li><a href="overhaul.html#boiler">Boiler feed pumps</a></li><li><a href="overhaul.html#chemical">Chemical standard pumps</a></li><li><a href="overhaul.html#cooling">Cooling water pumps</a></li><li><a href="overhaul.html#mixed">Mixed flow pumps</a></li></ul></div><div class="mega-col"><div class="mega-col-hdr">Overhaul To</div><ul class="mega-list"><li><a href="overhaul.html#progressive">Progressive Cavity Pumps</a></li><li><a href="overhaul.html#split">Split case pumps</a></li><li><a href="overhaul.html#vertical">Vertical turbine pumps</a></li><li><a href="overhaul.html#water">Water standard pumps</a></li></ul></div><div class="mega-col mega-img-col"><div class="mega-img-placeholder">IPG</div></div></div></div>
+    <div class="mega-menu" id="mega-more" role="region" aria-label="More IPG navigation"><div class="mega-inner mega-inner--narrow"><div class="mega-col"><div class="mega-col-hdr">More IPG</div><ul class="mega-list"><li><a href="about.html">About IPG</a></li><li><a href="about.html#certificates">Certificates</a></li><li><a href="about.html#pump-school">Pump School</a></li><li><a href="sustainability.html">Sustainability</a></li></ul></div><div class="mega-col"><div class="mega-col-hdr">Quick Links</div><ul class="mega-list"><li><a href="contact.html">Request a quote</a></li><li><a href="overhaul.html">Pump overhaul</a></li><li><a href="webshop.html">Webshop</a></li><li><a href="contact.html">Download brochure</a></li></ul></div></div></div>
+  </nav>
+
+  <div class="page-hero">
+    <div style="max-width:var(--max-w);margin:0 auto;">
+      <div class="page-hero-eye">Segments</div>
+      <h1 class="page-hero-ttl">Markets<br>We Serve</h1>
+      <p class="page-hero-dsc">IPG supplies and overhauled pumps across five core segments. Brand-independent advice — the right pump for your process, not for our margin.</p>
+    </div>
+  </div>
+
+  <section class="industries" style="padding-top:0;">
+    <div class="ind-detail-grid">
+
+      <div class="ind-detail-card rv" id="agro">
+        <div class="ind-detail-card-hd">
+          <div class="ind-num-lg">01</div>
+          <div class="ind-name-lg">Agro</div>
+        </div>
+        <div class="ind-detail-body">
+          <p>Dutch horticulture runs on pumps. From greenhouse heating circuits that circulate hot water at precise temperatures to drainage systems that keep low-lying polder land productive, the agricultural sector demands reliable, low-maintenance pump solutions that run unattended for seasons at a time.</p>
+          <p>IPG supplies centrifugal and submersible pumps for irrigation, drainage, and boiler feed applications throughout the Netherlands and North Holland in particular. We work with growers, drainage boards, and agricultural contractors who need equipment that can be serviced locally and kept running through the growing season.</p>
+          <p>SAER, of which IPG is the Dutch importer, is particularly well suited to agro applications — a robust Italian brand with a comprehensive range from 0.37 kW surface pumps to heavy-duty submersibles. Lowara and Grundfos complete the offer for precision and variable-speed applications.</p>
+          <div class="ind-app-list">
+            <span class="ind-app-tag">Drainage</span>
+            <span class="ind-app-tag">Irrigation</span>
+            <span class="ind-app-tag">Greenhouse Heating</span>
+            <span class="ind-app-tag">Boiler Feed</span>
+            <span class="ind-app-tag">Cooling Water</span>
+            <span class="ind-app-tag">Livestock Water</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ind-detail-card rv" id="chemical">
+        <div class="ind-detail-card-hd">
+          <div class="ind-num-lg">02</div>
+          <div class="ind-name-lg">Chemical Industry</div>
+        </div>
+        <div class="ind-detail-body">
+          <p>The Rotterdam–Zeeland chemical cluster is one of Europe's largest. IPG serves chemical producers throughout the region with standard and custom pump solutions for aggressive, corrosive, and hazardous media. The work here is about material selection: the right metallurgy and seal technology for the fluid, the temperature, and the pressure.</p>
+          <p>Chemical standard pumps to ISO 2858 and DIN 24256 form the backbone of most installations — a mature standard that simplifies spare parts and overhaul. Where the fluid demands it, we move to magnetic drive (zero shaft seal leakage) or ATEX-certified units for explosive atmospheres. IPG is an official Lowara, Ebara, and Grundfos dealer for the chemical sector.</p>
+          <p>Our overhaul workshop is VCA** and ISO 9001 certified — a requirement for work in many chemical facilities. We carry stock of mechanical seals, impellers, and wear parts for the most common chemical pump lines.</p>
+          <div class="ind-app-list">
+            <span class="ind-app-tag">Chemical Standard Pumps</span>
+            <span class="ind-app-tag">Acid &amp; Caustic</span>
+            <span class="ind-app-tag">Solvent Transfer</span>
+            <span class="ind-app-tag">ATEX Zone 1/2</span>
+            <span class="ind-app-tag">Magnetic Drive</span>
+            <span class="ind-app-tag">Scrubber Feed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ind-detail-card rv" id="oil-gas">
+        <div class="ind-detail-card-hd">
+          <div class="ind-num-lg">03</div>
+          <div class="ind-name-lg">Oil &amp; Gas Industry</div>
+        </div>
+        <div class="ind-detail-body">
+          <p>From North Sea platform supply to Rotterdam refinery utilities, IPG has been delivering pump solutions to the oil and gas sector since 2003. API pumps to API 610 are our reference standard for this segment: precision-engineered, heavy-duty, designed for continuous operation in hazardous areas and easy field overhaul during planned maintenance windows.</p>
+          <p>IPG stocks and overhauled API pumps of multiple brands. Our VCA** certification makes us an approved contractor at most refinery and terminal sites in the Netherlands. We understand the site requirements: hot work permits, LOTO procedures, material traceability, and documentation standards that larger OEMs often make slow and expensive.</p>
+          <p>Boiler feed pumps for steam generation, cooling water systems for heat exchangers, and high-pressure injection services are our most frequent project types in this segment.</p>
+          <div class="ind-app-list">
+            <span class="ind-app-tag">API Pumps</span>
+            <span class="ind-app-tag">Boiler Feed</span>
+            <span class="ind-app-tag">Cooling Water</span>
+            <span class="ind-app-tag">Pipeline Transfer</span>
+            <span class="ind-app-tag">Fuel Oil</span>
+            <span class="ind-app-tag">Fire Fighting</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ind-detail-card rv" id="metal">
+        <div class="ind-detail-card-hd">
+          <div class="ind-num-lg">04</div>
+          <div class="ind-name-lg">Metal Industry</div>
+        </div>
+        <div class="ind-detail-body">
+          <p>IPG's home in Velsen-Noord places us next door to one of Europe's largest integrated steel works. The metal industry is a constant presence in our workload — cooling water systems, descaling circuits, hydraulic systems, and process water treatment all rely on heavy-duty pumps that can handle the temperatures, pressures, and abrasive media typical of steel and aluminium production.</p>
+          <p>Cooling water is the dominant application: continuous recirculation at high flow rates through heat exchangers, rolling mill cooling, and quench systems. These pumps run for years and must be overhauled on a strict maintenance schedule. IPG's proximity to major metal industry customers means fast response and short logistics for spare parts and overhaul.</p>
+          <p>We also handle hydraulic system pumps for press and forming equipment, and wastewater and scale pit pumps that handle scale-laden process water with high suspended solids content.</p>
+          <div class="ind-app-list">
+            <span class="ind-app-tag">Cooling Water</span>
+            <span class="ind-app-tag">Descaling</span>
+            <span class="ind-app-tag">Hydraulic Systems</span>
+            <span class="ind-app-tag">Scale Pit Pumps</span>
+            <span class="ind-app-tag">Process Water</span>
+            <span class="ind-app-tag">Quench Systems</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ind-detail-card rv" id="water">
+        <div class="ind-detail-card-hd">
+          <div class="ind-num-lg">05</div>
+          <div class="ind-name-lg">Water Treatment</div>
+        </div>
+        <div class="ind-detail-body">
+          <p>The Netherlands has more pumped water per square kilometre than almost any country on earth. Water boards, municipalities, and drinking water companies run pump systems that are as critical to national infrastructure as any power grid. IPG supplies and overhauled pumps for drinking water production, distribution, sewage transport, and water treatment at every scale.</p>
+          <p>Water standard pumps — clean, robust, and serviceable — are our volume product in this segment. Flygt and Homa submersible pumps serve sewage lift stations and stormwater applications. Grundfos and Lowara multistage units handle pressure boosting and dosing. For sludge and biosolids, Seepex progressive cavity pumps are our primary recommendation.</p>
+          <p>IPG understands the documentation and certification expectations of water companies: ISO 9001-quality systems, material certificates, and the ability to supply exact replacement units or compatible alternatives when OEM lead times are unacceptable.</p>
+          <div class="ind-app-list">
+            <span class="ind-app-tag">Water Standard Pumps</span>
+            <span class="ind-app-tag">Sewage &amp; Wastewater</span>
+            <span class="ind-app-tag">Pressure Boosting</span>
+            <span class="ind-app-tag">Sludge Transfer</span>
+            <span class="ind-app-tag">Chemical Dosing</span>
+            <span class="ind-app-tag">Drainage</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA Strip -->
+  <section style="background:var(--kinetic);padding:3.5rem var(--pad-x);">
+    <div style="max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--void);opacity:.6;margin-bottom:.4rem;">Brand-independent advice</div>
+        <div style="font-family:var(--ff-display);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:900;letter-spacing:-.03em;color:var(--void);line-height:1.1;">Tell us your application.<br>We'll find the right pump.</div>
+      </div>
+      <a href="contact.html" class="btn-dark" style="flex-shrink:0;">Request a Quote</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="ft-inner">
+      <div>
+        <div class="ft-brand">IPG<em>.</em></div>
+        <p class="ft-sub">Industrial Pump Group Netherlands — brand-independent pump specialist since 2003. Concordiastraat 30, 1951 AS Velsen-Noord.</p>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Pump Types</div>
+        <ul class="ft-links">
+          <li><a href="products.html#api">API Pumps</a></li>
+          <li><a href="products.html#multistage">Multistage Pumps</a></li>
+          <li><a href="products.html#progressive">Progressive Cavity</a></li>
+          <li><a href="products.html#vertical">Vertical Turbine</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Segments</div>
+        <ul class="ft-links">
+          <li><a href="industries.html#agro">Agro</a></li>
+          <li><a href="industries.html#chemical">Chemical industry</a></li>
+          <li><a href="industries.html#oil-gas">Oil &amp; Gas</a></li>
+          <li><a href="industries.html#water">Water treatment</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Company</div>
+        <ul class="ft-links">
+          <li><a href="about.html">About IPG</a></li>
+          <li><a href="overhaul.html">Pump Overhaul</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="webshop.html">Webshop</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">© 2025 Industrial Pump Group Netherlands B.V. · KvK 340 89 823 · Velsen-Noord</span>
+      <div class="ft-social" aria-label="Social media">
+        <a href="https://www.linkedin.com/company/industrial-pump-group-nederland-b-v-/" target="_blank" rel="noopener noreferrer" aria-label="IPG on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/industrialpumps.nl" target="_blank" rel="noopener noreferrer" aria-label="IPG on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/industrialpumps.nl/" target="_blank" rel="noopener noreferrer" aria-label="IPG on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

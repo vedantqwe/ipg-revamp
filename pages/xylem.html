@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xylem Pump Catalogue — Flygt, Lowara &amp; Godwin | IPG Netherlands</title>
+  <meta name="description" content="Xylem pump catalogue at IPG Netherlands — official dealer of Flygt, Lowara and Godwin. Submersible wastewater pumps, multistage, self-priming and dewatering pumps. Free quote within 24h." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.industrialpumps.nl/xylem" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Xylem Pump Catalogue — Flygt, Lowara &amp; Godwin | IPG" />
+  <meta property="og:description" content="Flygt, Lowara and Godwin pumps through IPG Netherlands. Authorised dealer, free quote within 24h." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/reset.css" />
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/components/cursor.css" />
+  <link rel="stylesheet" href="../assets/css/components/nav.css" />
+  <link rel="stylesheet" href="../assets/css/components/hero.css" />
+  <link rel="stylesheet" href="../assets/css/components/cta.css" />
+  <link rel="stylesheet" href="../assets/css/components/footer.css" />
+
+  <style>
+    /* ── Brand banner strip ── */
+    .xylem-brands-strip {
+      background: var(--vapor);
+      border-bottom: 1px solid var(--border-light);
+      padding: 2.5rem var(--pad-x);
+    }
+    .xylem-brands-strip-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .xbs-label {
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #3A5060;
+      flex-shrink: 0;
+    }
+    .xbs-brands {
+      display: flex;
+      gap: 1px;
+      flex-wrap: wrap;
+    }
+    .xbs-brand {
+      background: white;
+      border: 1px solid var(--border-light);
+      padding: 0.6rem 1.4rem;
+      font-family: var(--ff-display);
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: var(--void);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .xbs-brand.active,
+    .xbs-brand:hover { background: var(--void); color: var(--white); }
+    .xbs-brand.flygt.active  { background: #1354A3; }
+    .xbs-brand.lowara.active { background: #D62B1E; }
+    .xbs-brand.godwin.active { background: #00629B; }
+
+    /* ── Section wrapper ── */
+    .catalogue-section {
+      background: var(--chamber);
+      padding: var(--section-py) var(--pad-x);
+    }
+    .catalogue-section.light { background: var(--vapor); }
+
+    /* ── Filter tabs ── */
+    .cat-filter-row {
+      max-width: var(--max-w);
+      margin: 0 auto 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .cat-filter-title {
+      font-family: var(--ff-display);
+      font-size: clamp(1.6rem, 3vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+    .catalogue-section.light .cat-filter-title { color: var(--void); }
+    .filter-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .filter-tab {
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--cloud);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .catalogue-section.light .filter-tab { border-color: rgba(4,6,10,0.14); color: #3A5060; }
+    .filter-tab:hover,
+    .filter-tab.active { background: var(--kinetic); border-color: var(--kinetic); color: var(--void); }
+
+    /* ── Product grid ── */
+    .prod-catalogue-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .catalogue-section.light .prod-catalogue-grid { background: rgba(4,6,10,0.07); }
+
+    .prod-cat-card {
+      background: var(--chamber);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background 0.25s;
+    }
+    .catalogue-section.light .prod-cat-card { background: var(--vapor); }
+    .prod-cat-card:hover { background: var(--steel); }
+    .catalogue-section.light .prod-cat-card:hover { background: #e4e9ee; }
+
+    /* Product image */
+    .prod-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--steel) 0%, var(--void) 100%);
+    }
+    .catalogue-section.light .prod-img-wrap { background: linear-gradient(135deg, #dce4eb 0%, #c4d0db 100%); }
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .prod-cat-card:hover .prod-img-wrap img { transform: scale(1.04); }
+    .prod-img-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .prod-img-fallback svg { opacity: 0.25; }
+    .prod-img-fallback-label {
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+    }
+    .catalogue-section.light .prod-img-fallback-label { color: rgba(4,6,10,0.25); }
+
+    /* Brand badge on image */
+    .prod-img-badge {
+      position: absolute;
+      top: 0.8rem;
+      left: 0.8rem;
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      color: var(--white);
+    }
+    .prod-img-badge.flygt  { background: #1354A3; }
+    .prod-img-badge.lowara { background: #D62B1E; }
+    .prod-img-badge.godwin { background: #00629B; }
+
+    /* Card body */
+    .prod-cat-body { padding: 1.6rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+
+    .prod-cat-name {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .catalogue-section.light .prod-cat-name { color: var(--void); }
+
+    .prod-cat-desc {
+      font-size: 0.88rem;
+      line-height: 1.72;
+      color: var(--cloud);
+      font-weight: 400;
+      flex: 1;
+    }
+    .catalogue-section.light .prod-cat-desc { color: #3A5060; }
+
+    .prod-cat-specs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .prod-cat-tag {
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--exhaust);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.22rem 0.6rem;
+    }
+    .catalogue-section.light .prod-cat-tag { border-color: rgba(4,6,10,0.1); color: #3A5060; }
+
+    .prod-cat-action {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: var(--kinetic);
+      color: var(--void);
+      padding: 0.65rem 1.2rem;
+      margin-top: 0.4rem;
+      align-self: flex-start;
+      transition: background 0.2s;
+    }
+    .prod-cat-action:hover { background: var(--kinetic-dk); }
+    .prod-cat-action::after { content: '→'; }
+
+    /* ── Lowara categories grid ── */
+    .lowara-cats-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(4,6,10,0.07);
+    }
+    .lowara-cat-card {
+      background: var(--vapor);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lowara-cat-card:hover { background: #e4e9ee; }
+    .lowara-cat-icon {
+      width: 2.4rem; height: 2.4rem;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(211,38,30,0.08);
+      border: 1px solid rgba(211,38,30,0.15);
+    }
+    .lowara-cat-name {
+      font-family: var(--ff-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--void);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .lowara-cat-link {
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #D62B1E;
+      margin-top: auto;
+      transition: gap 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .lowara-cat-link::after { content: '→'; }
+
+    /* ── Brand intro banner ── */
+    .brand-intro {
+      padding: clamp(4rem, 10vh, 8rem) var(--pad-x);
+    }
+    .brand-intro-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .brand-intro-logo {
+      font-family: var(--ff-display);
+      font-size: clamp(3rem, 8vw, 8rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.88;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .catalogue-section.light .brand-intro-logo { color: var(--void); }
+    .brand-intro-sub {
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .brand-intro-body {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--cloud);
+      font-weight: 400;
+      max-width: 40ch;
+    }
+    .catalogue-section.light .brand-intro-body { color: #3A5060; }
+    .brand-intro-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      border-left: 2px solid var(--kinetic);
+      padding-left: 2rem;
+    }
+    .bi-stat-n {
+      font-family: var(--ff-display);
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--kinetic);
+    }
+    .bi-stat-lbl {
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cloud);
+      margin-top: 0.2rem;
+    }
+    .catalogue-section.light .bi-stat-lbl { color: #3A5060; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .prod-catalogue-grid { grid-template-columns: repeat(2, 1fr); }
+      .lowara-cats-grid { grid-template-columns: repeat(2, 1fr); }
+      .brand-intro-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 640px) {
+      .prod-catalogue-grid { grid-template-columns: 1fr; }
+      .lowara-cats-grid { grid-template-columns: repeat(2, 1fr); }
+      .xbs-brands { gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cur" aria-hidden="true"></div>
+  <div id="cur-r" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="IPG Home">IPG<em>.</em></a>
+
+      <ul class="nav-links">
+        <li class="has-mega" data-mega="pumps">
+          <a href="products.html">Pumps <span class="nav-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="has-mega" data-mega="overhaul">
+          <a href="overhaul.html">Overhaul <span class="nav-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li><a href="webshop.html">Webshop</a></li>
+        <li class="has-mega" data-mega="more">
+          <a href="about.html">More IPG <span class="nav-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="tel:0251222566" class="nav-phone" aria-label="Call (0251) 222 566">
+          <span class="nav-phone-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          </span>
+          <span class="nav-phone-text">
+            <span class="nav-phone-num">(0251) 222 566</span>
+            <span class="nav-phone-sub">Available until 05:00 PM</span>
+          </span>
+        </a>
+        <a href="contact.html" class="nav-cta">Quotation</a>
+      </div>
+    </div>
+
+    <div class="mega-menu" id="mega-pumps">
+      <div class="mega-inner">
+        <div class="mega-col"><div class="mega-col-hdr">Segments</div><ul class="mega-list"><li><a href="industries.html#agro">Agro</a></li><li><a href="industries.html#chemical">Chemical industry</a></li><li><a href="industries.html#oil-gas">Oil and gas industry</a></li><li><a href="industries.html#metal">Metal industry</a></li><li><a href="industries.html#water">Water treatment</a></li></ul><a href="industries.html" class="mega-all">All Segments</a></div>
+        <div class="mega-col"><div class="mega-col-hdr">Applications</div><ul class="mega-list"><li><a href="products.html#boiler">Boiler feed</a></li><li><a href="products.html#cooling">Cooling water</a></li><li><a href="products.html#drainage">Drainage</a></li><li><a href="products.html#fire">Fire fight</a></li><li><a href="products.html#waste">Waste water</a></li></ul><a href="products.html" class="mega-all">All applications</a></div>
+        <div class="mega-col"><div class="mega-col-hdr">Pump Types</div><ul class="mega-list"><li><a href="products.html#api">API pumps</a></li><li><a href="products.html#close-coupled">Close-coupled pumps</a></li><li><a href="products.html#multistage">Multistage pumps</a></li><li><a href="products.html#vertical">Vertical turbine pumps</a></li><li><a href="products.html#progressive">Progressive Cavity Pumps</a></li></ul><a href="products.html" class="mega-all">All pump types</a></div>
+        <div class="mega-col"><div class="mega-col-hdr">Manufacturers</div><ul class="mega-list"><li><a href="products.html#saer">SAER</a></li><li><a href="products.html#lowara">Lowara</a></li><li><a href="products.html#flygt">Flygt</a></li><li><a href="products.html#ebara">Ebara</a></li><li><a href="products.html#homa">Homa</a></li></ul><a href="products.html" class="mega-all">All manufacturers</a></div>
+      </div>
+    </div>
+
+    <div class="mega-menu" id="mega-overhaul">
+      <div class="mega-inner">
+        <div class="mega-col"><div class="mega-col-hdr">Overhaul by IPG</div><ul class="mega-list"><li><a href="overhaul.html#pump-overhaul">Pump overhaul</a></li><li><a href="overhaul.html#sustainable">Sustainable and circular</a></li><li><a href="overhaul.html#preventive">Preventive maintenance</a></li><li><a href="overhaul.html#onsite">On-site inspection</a></li><li><a href="about.html">About IPG</a></li></ul><a href="overhaul.html" class="mega-all">See all overhaul options</a></div>
+        <div class="mega-col"><div class="mega-col-hdr">Overhaul To</div><ul class="mega-list"><li><a href="overhaul.html#api">API pumps</a></li><li><a href="overhaul.html#boiler">Boiler feed pumps</a></li><li><a href="overhaul.html#chemical">Chemical standard pumps</a></li><li><a href="overhaul.html#cooling">Cooling water pumps</a></li><li><a href="overhaul.html#mixed">Mixed flow pumps</a></li></ul></div>
+        <div class="mega-col"><div class="mega-col-hdr">Overhaul To</div><ul class="mega-list"><li><a href="overhaul.html#progressive">Progressive Cavity Pumps</a></li><li><a href="overhaul.html#split">Split case pumps</a></li><li><a href="overhaul.html#vertical">Vertical turbine pumps</a></li><li><a href="overhaul.html#water">Water standard pumps</a></li></ul></div>
+        <div class="mega-col mega-img-col"><div class="mega-img-placeholder">IPG</div></div>
+      </div>
+    </div>
+
+    <div class="mega-menu" id="mega-more">
+      <div class="mega-inner mega-inner--narrow">
+        <div class="mega-col"><div class="mega-col-hdr">More IPG</div><ul class="mega-list"><li><a href="about.html">About IPG</a></li><li><a href="about.html#certificates">Certificates</a></li><li><a href="about.html#pump-school">Pump School</a></li><li><a href="sustainability.html">Sustainability</a></li></ul></div>
+        <div class="mega-col"><div class="mega-col-hdr">Quick Links</div><ul class="mega-list"><li><a href="contact.html">Request a quote</a></li><li><a href="overhaul.html">Pump overhaul</a></li><li><a href="webshop.html">Webshop</a></li><li><a href="contact.html">Download brochure</a></li></ul></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE HERO
+  ═══════════════════════════════════════════ -->
+  <div class="page-hero">
+    <div style="max-width:var(--max-w);margin:0 auto;">
+      <div class="page-hero-eye">Brand Partner · Xylem Inc.</div>
+      <h1 class="page-hero-ttl" style="color:var(--white);">Xylem<br>Catalogue</h1>
+      <p class="page-hero-dsc">IPG Netherlands is authorised dealer for Xylem's leading pump brands — Flygt, Lowara and Godwin. Full product range available. Expert advice, fast delivery, overhaul support.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BRAND FILTER STRIP
+  ═══════════════════════════════════════════ -->
+  <div class="xylem-brands-strip" id="brand-strip">
+    <div class="xylem-brands-strip-inner">
+      <span class="xbs-label">Filter by brand</span>
+      <div class="xbs-brands">
+        <button class="xbs-brand active" data-brand="all" onclick="filterBrand('all', this)">All Brands</button>
+        <button class="xbs-brand flygt" data-brand="flygt" onclick="filterBrand('flygt', this)">Flygt</button>
+        <button class="xbs-brand lowara" data-brand="lowara" onclick="filterBrand('lowara', this)">Lowara</button>
+        <button class="xbs-brand godwin" data-brand="godwin" onclick="filterBrand('godwin', this)">Godwin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FLYGT SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="catalogue-section" id="flygt" data-brand-section="flygt" aria-labelledby="flygt-heading">
+
+    <!-- Brand intro -->
+    <div class="brand-intro" style="padding-bottom:0;">
+      <div class="brand-intro-inner">
+        <div>
+          <div class="brand-intro-sub" style="color:var(--precision);">Xylem · Wastewater &amp; Dewatering</div>
+          <div class="brand-intro-logo">Flygt</div>
+          <p class="brand-intro-body">Flygt is the world's leading manufacturer of submersible pumps and mixers for wastewater and dewatering applications. Established in Sweden in 1901, now serving over 140 countries through Xylem. IPG is an authorised Flygt partner in the Netherlands.</p>
+          <a href="contact.html" class="prod-cat-action" style="margin-top:1.5rem;">Request Flygt Quote</a>
+        </div>
+        <div class="brand-intro-stats">
+          <div>
+            <div class="bi-stat-n">140+</div>
+            <div class="bi-stat-lbl">Countries served</div>
+          </div>
+          <div>
+            <div class="bi-stat-n">49%</div>
+            <div class="bi-stat-lbl">Energy savings with Concertor</div>
+          </div>
+          <div>
+            <div class="bi-stat-n">120+</div>
+            <div class="bi-stat-lbl">Years of pump expertise</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flygt products -->
+    <div style="max-width:var(--max-w);margin:4rem auto 0;padding:0 0 0 0;">
+      <div style="padding:0 0 2rem 0;">
+        <div class="cat-filter-row" style="margin-bottom:2rem;">
+          <h2 class="cat-filter-title" id="flygt-heading">Flygt Products</h2>
+        </div>
+      </div>
+    </div>
+    <div class="prod-catalogue-grid" style="max-width:var(--max-w);margin:0 auto;">
+
+      <!-- Flygt N-Technology -->
+      <article class="prod-cat-card" data-brand="flygt">
+        <div class="prod-img-wrap">
+          <img
+            src="https://www.xylem.com/siteassets/brand/flygt/product-imagesblocks/product-series/flygt_n_technology_452x258.jpg"
+            alt="Flygt N-Technology Submersible Wastewater Pump"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentNode.querySelector('.prod-img-fallback').style.display='flex'"
+          />
+          <div class="prod-img-fallback" style="display:none;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2"/><path d="M12 8v8M8 12h8"/></svg>
+            <span class="prod-img-fallback-label">Flygt</span>
+          </div>
+          <span class="prod-img-badge flygt">Flygt</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">N-Technology Pumps</div>
+          <p class="prod-cat-desc">Self-cleaning N-hydraulic impeller prevents clogging in raw sewage and solids-laden liquids. Robust cast iron construction for continuous duty. Available in multiple sizes for municipal and industrial wastewater stations.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Submersible</span>
+            <span class="prod-cat-tag">Wastewater</span>
+            <span class="prod-cat-tag">Self-cleaning</span>
+            <span class="prod-cat-tag">Cast iron</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+      <!-- Flygt Concertor -->
+      <article class="prod-cat-card" data-brand="flygt">
+        <div class="prod-img-wrap">
+          <img
+            src="https://www.xylem.com/siteassets/brand/flygt/product-images/flygt-concertor-6020.jpg"
+            alt="Flygt Concertor 6020 — Intelligent Wastewater Pump"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentNode.querySelector('.prod-img-fallback').style.display='flex'"
+          />
+          <div class="prod-img-fallback" style="display:none;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <span class="prod-img-fallback-label">Flygt</span>
+          </div>
+          <span class="prod-img-badge flygt">Flygt · NEW</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">Concertor® 6020</div>
+          <p class="prod-cat-desc">Intelligent, clog-free wastewater pumping system with integrated drive, motor and pump. Adaptive algorithms continuously optimise performance — reducing energy consumption by up to 49.58% versus conventional systems. 100 mm discharge.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Smart pump</span>
+            <span class="prod-cat-tag">100mm discharge</span>
+            <span class="prod-cat-tag">Energy efficient</span>
+            <span class="prod-cat-tag">Clog-free</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+      <!-- Flygt Submersible Dewatering -->
+      <article class="prod-cat-card" data-brand="flygt">
+        <div class="prod-img-wrap">
+          <img
+            src="https://www.xylem.com/siteassets/product-category-images---generic/multi-brand/submersible-drainage.jpg"
+            alt="Flygt Submersible Dewatering Pump"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentNode.querySelector('.prod-img-fallback').style.display='flex'"
+          />
+          <div class="prod-img-fallback" style="display:none;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"><path d="M12 2v10M8 6l4-4 4 4"/><rect x="4" y="14" width="16" height="8" rx="1"/></svg>
+            <span class="prod-img-fallback-label">Flygt</span>
+          </div>
+          <span class="prod-img-badge flygt">Flygt</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">Submersible Dewatering Pumps</div>
+          <p class="prod-cat-desc">High-capacity submersible pumps for construction site dewatering, mining, tunnelling and industrial drainage. Designed to handle sandy, sludge-laden and chemically aggressive water. Robust stainless steel and cast iron variants.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Dewatering</span>
+            <span class="prod-cat-tag">Construction</span>
+            <span class="prod-cat-tag">Mining</span>
+            <span class="prod-cat-tag">Submersible</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+      <!-- Flygt Adaptive Mixers -->
+      <article class="prod-cat-card" data-brand="flygt">
+        <div class="prod-img-wrap">
+          <img
+            src="https://www.xylem.com/siteassets/brand/flygt/product-images/4200-and-4320-image.png"
+            alt="Flygt Adaptive Mixers 4200 and 4320"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentNode.querySelector('.prod-img-fallback').style.display='flex'"
+          />
+          <div class="prod-img-fallback" style="display:none;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+            <span class="prod-img-fallback-label">Flygt</span>
+          </div>
+          <span class="prod-img-badge flygt">Flygt</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">Adaptive Mixers 4200 &amp; 4320</div>
+          <p class="prod-cat-desc">Submersible mixers for wastewater basins, biogas digesters and sludge tanks. The 4200 and 4320 series feature variable-speed operation with adaptive mixing algorithms. Low energy consumption, minimal maintenance requirements.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Submersible mixer</span>
+            <span class="prod-cat-tag">Variable speed</span>
+            <span class="prod-cat-tag">Biogas</span>
+            <span class="prod-cat-tag">Wastewater</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+      <!-- Flygt Monitoring -->
+      <article class="prod-cat-card" data-brand="flygt">
+        <div class="prod-img-wrap" style="background:linear-gradient(135deg,#0e2240 0%,#1354A3 100%);">
+          <div class="prod-img-fallback" style="display:flex;">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8l3 3 2-2 3 3"/></svg>
+            <span class="prod-img-fallback-label">Flygt · Control</span>
+          </div>
+          <span class="prod-img-badge flygt">Flygt</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">MAS 801 Pump Monitoring</div>
+          <p class="prod-cat-desc">Advanced pump monitoring system for condition-based maintenance. Detects cavitation, bearing wear, seal leakage and thermal overload in real time. Reduces unplanned downtime and extends pump service life significantly.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Monitoring</span>
+            <span class="prod-cat-tag">Condition-based</span>
+            <span class="prod-cat-tag">IoT</span>
+            <span class="prod-cat-tag">Predictive</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+      <!-- Flygt MultiSmart -->
+      <article class="prod-cat-card" data-brand="flygt">
+        <div class="prod-img-wrap" style="background:linear-gradient(135deg,#0e2240 0%,#1a4a8a 100%);">
+          <div class="prod-img-fallback" style="display:flex;">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="M9 6h6M9 10h6M9 14h4"/></svg>
+            <span class="prod-img-fallback-label">Flygt · Control</span>
+          </div>
+          <span class="prod-img-badge flygt">Flygt</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">MultiSmart Controller</div>
+          <p class="prod-cat-desc">Pump station controller powered by Nexicon technology. Manages multiple pumps in a station, optimises duty cycles and integrates with SCADA systems. Full telemetry, alarm management and energy logging included.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Station control</span>
+            <span class="prod-cat-tag">SCADA</span>
+            <span class="prod-cat-tag">Multi-pump</span>
+            <span class="prod-cat-tag">Energy logging</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       LOWARA SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="catalogue-section light" id="lowara" data-brand-section="lowara" aria-labelledby="lowara-heading">
+
+    <!-- Brand intro -->
+    <div class="brand-intro" style="padding-bottom:0;">
+      <div class="brand-intro-inner">
+        <div>
+          <div class="brand-intro-sub" style="color:#D62B1E;">Xylem · Water &amp; HVAC</div>
+          <div class="brand-intro-logo">Lowara</div>
+          <p class="brand-intro-body">Lowara designs and manufactures electric pumps and drives for water supply, HVAC, fire protection and industrial applications. Acquired by Xylem in 2011 and now serving over 100 countries. IPG is an official Lowara dealer in the Netherlands.</p>
+          <a href="contact.html" class="prod-cat-action" style="margin-top:1.5rem;">Request Lowara Quote</a>
+        </div>
+        <div class="brand-intro-stats">
+          <div>
+            <div class="bi-stat-n">100+</div>
+            <div class="bi-stat-lbl">Countries served</div>
+          </div>
+          <div>
+            <div class="bi-stat-n">IE5</div>
+            <div class="bi-stat-lbl">Motor efficiency class</div>
+          </div>
+          <div>
+            <div class="bi-stat-n">10</div>
+            <div class="bi-stat-lbl">Pump type categories</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lowara product categories -->
+    <div style="max-width:var(--max-w);margin:4rem auto 2rem;">
+      <div class="cat-filter-row" style="margin-bottom:2rem;">
+        <h2 class="cat-filter-title" id="lowara-heading">Lowara Product Range</h2>
+      </div>
+    </div>
+    <div class="lowara-cats-grid">
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><rect x="3" y="8" width="18" height="12" rx="1"/><path d="M7 8V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg>
+        </div>
+        <div class="lowara-cat-name">End Suction Pumps</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Single-stage, close-coupled end-suction pumps for water supply, irrigation and light industrial use. Cast iron and stainless steel variants. Up to 1,400 m³/h.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><path d="M12 2v20M4 12h16"/><circle cx="12" cy="12" r="4"/></svg>
+        </div>
+        <div class="lowara-cat-name">Multi-Stage Pumps</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Vertical and horizontal multistage centrifugal pumps for pressure boosting, reverse osmosis and water treatment. AISI 304/316 stainless steel. e-SV series — up to 120 m³/h, up to 220 m head.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <div class="lowara-cat-name">In-Line Pumps</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Flanged in-line pumps for HVAC circulation and hot water systems. Space-saving design for installation directly in pipework. Available in close-coupled and long-coupled configurations.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 17h4v-4"/></svg>
+        </div>
+        <div class="lowara-cat-name">Self-Priming Pumps</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Self-priming centrifugal pumps for suction lifts up to 8 m. Ideal for irrigation, water transfer and tank filling. Handles entrained air without loss of prime.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><path d="M12 22V12M12 12C12 7 7 4 3 6M12 12c0-5 5-8 9-6"/></svg>
+        </div>
+        <div class="lowara-cat-name">Submersible Wastewater</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Submersible pumps for sewage, greywater and wastewater applications. Vortex and grinder impeller options. Suitable for residential, commercial and light industrial use.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><path d="M12 2v8M8 6l4-4 4 4"/><rect x="4" y="14" width="16" height="8" rx="1"/></svg>
+        </div>
+        <div class="lowara-cat-name">Submersible Dewatering</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Portable submersible drainage pumps for construction, flood control and cellar emptying. Handles clean to lightly contaminated water with particles up to 12 mm.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><path d="M2 12h20M12 2v20"/></svg>
+        </div>
+        <div class="lowara-cat-name">Vertical Pumps</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Vertical cantilever and lineshaft turbine pumps for deep well, sump and pit applications. High head capability with compact footprint. Suitable for process water and fire protection.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="lowara-cat-name">Pressure Boosting Sets</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Ready-to-install packaged boosting stations for water supply in buildings, hotels and commercial facilities. Integrated variable-speed drives, controls and pressure vessel.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="lowara-cat-name">Fire Protection Pumps</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Listed and approved pump sets for sprinkler and hydrant fire protection systems. Electric and diesel driven. Compliant with EN 12845 and NFPA 20 standards.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+        <div class="lowara-cat-name">Wet Rotor Circulators</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">High-efficiency wet rotor circulators for HVAC heating and cooling circuits. IE5 premium efficiency motor class. Integrated frequency converter for variable flow control and energy optimisation.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <div class="lowara-cat-name">Split Case &amp; Double Suction</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Horizontal split case and double suction pumps for high-flow municipal water supply, irrigation and industrial cooling. Easy maintenance — pump opens without disturbing pipework.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+      <div class="lowara-cat-card">
+        <div class="lowara-cat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D62B1E" stroke-width="1.8"><path d="M4 4h16M4 12h16M4 20h16"/></svg>
+        </div>
+        <div class="lowara-cat-name">Speed Controllers &amp; Panels</div>
+        <p style="font-size:.85rem;line-height:1.65;color:#3A5060;font-weight:400;">Variable frequency drives and pump control panels engineered specifically for Lowara pumps. Reduces energy use, extends motor life and enables remote monitoring and control.</p>
+        <a href="contact.html" class="lowara-cat-link">Enquire now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       GODWIN SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="catalogue-section" id="godwin" data-brand-section="godwin" aria-labelledby="godwin-heading">
+
+    <!-- Brand intro -->
+    <div class="brand-intro" style="padding-bottom:0;">
+      <div class="brand-intro-inner">
+        <div>
+          <div class="brand-intro-sub" style="color:var(--precision);">Xylem · Self-Priming &amp; Dewatering</div>
+          <div class="brand-intro-logo">Godwin</div>
+          <p class="brand-intro-body">Godwin (a Xylem brand) is the global leader in automatic self-priming pumps for dewatering, bypass pumping and emergency response. The Dri-Prime® technology is the industry benchmark for reliable, portable, heavy-duty pumping. IPG supplies and services Godwin pumps in the Netherlands.</p>
+          <a href="contact.html" class="prod-cat-action" style="margin-top:1.5rem;">Request Godwin Quote</a>
+        </div>
+        <div class="brand-intro-stats">
+          <div>
+            <div class="bi-stat-n">20k+</div>
+            <div class="bi-stat-lbl">Rental pumps worldwide</div>
+          </div>
+          <div>
+            <div class="bi-stat-n">8m</div>
+            <div class="bi-stat-lbl">Max suction lift</div>
+          </div>
+          <div>
+            <div class="bi-stat-n">24/7</div>
+            <div class="bi-stat-lbl">Emergency support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Godwin products -->
+    <div style="max-width:var(--max-w);margin:4rem auto 0;">
+      <div class="cat-filter-row" style="margin-bottom:2rem;">
+        <h2 class="cat-filter-title" id="godwin-heading">Godwin Products</h2>
+      </div>
+    </div>
+    <div class="prod-catalogue-grid" style="max-width:var(--max-w);margin:0 auto;">
+
+      <!-- SD150M -->
+      <article class="prod-cat-card" data-brand="godwin">
+        <div class="prod-img-wrap">
+          <img
+            src="https://amp.xylem.com/transform/Card/201151ac-8a30-4039-9ea5-5563199030d2/Photography-Illustration-Products-Godwin-Godwin-SD150M-US-010"
+            alt="Godwin SD150M Dri-Prime Self-Priming Pump"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentNode.querySelector('.prod-img-fallback').style.display='flex'"
+          />
+          <div class="prod-img-fallback" style="display:none;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4M9 4h6"/></svg>
+            <span class="prod-img-fallback-label">Godwin</span>
+          </div>
+          <span class="prod-img-badge godwin">Godwin · New</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">SD150M — Dri-Prime®</div>
+          <p class="prod-cat-desc">New value-oriented Dri-Prime® self-priming centrifugal pump. Diesel driven with automatic priming — no foot valve required. Ideal for construction dewatering, emergency bypass and industrial applications.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Self-priming</span>
+            <span class="prod-cat-tag">Diesel driven</span>
+            <span class="prod-cat-tag">Dri-Prime®</span>
+            <span class="prod-cat-tag">Portable</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+      <!-- GWP-100HX Wet Prime -->
+      <article class="prod-cat-card" data-brand="godwin">
+        <div class="prod-img-wrap">
+          <img
+            src="https://www.xylem.com/siteassets/brand/godwin/product-images/gwp-100hx_wet-prime_godwin_us_main.jpg"
+            alt="Godwin GWP-100HX Wet-Prime Automatic Self-Priming Pump"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentNode.querySelector('.prod-img-fallback').style.display='flex'"
+          />
+          <div class="prod-img-fallback" style="display:none;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 4 0v2M13 8V6a2 2 0 0 1 4 0v2"/></svg>
+            <span class="prod-img-fallback-label">Godwin</span>
+          </div>
+          <span class="prod-img-badge godwin">Godwin</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">GWP-100HX — Wet-Prime</div>
+          <p class="prod-cat-desc">Automatic wet-prime self-priming pump for continuous and semi-continuous dewatering duty. Engine-driven with hydraulic discharge valve for fully automatic re-priming. Handles solids-laden and grit-loaded water.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Wet-prime</span>
+            <span class="prod-cat-tag">Auto re-prime</span>
+            <span class="prod-cat-tag">Engine driven</span>
+            <span class="prod-cat-tag">Solids handling</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+      <!-- CD150MV Wellpoint -->
+      <article class="prod-cat-card" data-brand="godwin">
+        <div class="prod-img-wrap">
+          <img
+            src="https://www.xylem.com/siteassets/brand/godwin/product-images/cd150mv-400x250.jpg"
+            alt="Godwin CD150MV Wellpoint Dri-Prime Pump"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentNode.querySelector('.prod-img-fallback').style.display='flex'"
+          />
+          <div class="prod-img-fallback" style="display:none;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"><path d="M12 2v10M8 7l4 5 4-5"/><rect x="5" y="14" width="14" height="8" rx="1"/></svg>
+            <span class="prod-img-fallback-label">Godwin</span>
+          </div>
+          <span class="prod-img-badge godwin">Godwin</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">CD150MV — Wellpoint Pump</div>
+          <p class="prod-cat-desc">Dri-Prime® wellpoint dewatering pump for groundwater lowering in foundation works and civil engineering projects. High vacuum capability — up to 8.5 m suction lift. Diesel or electric drive options available.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Wellpoint</span>
+            <span class="prod-cat-tag">High vacuum</span>
+            <span class="prod-cat-tag">8.5m suction</span>
+            <span class="prod-cat-tag">Groundwater</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+      <!-- CD150 Dri-Prime -->
+      <article class="prod-cat-card" data-brand="godwin">
+        <div class="prod-img-wrap">
+          <img
+            src="https://www.xylem.com/siteassets/brand/godwin/product-images/cd150-400x229.jpg"
+            alt="Godwin CD150 Dri-Prime Self-Priming Centrifugal Pump"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentNode.querySelector('.prod-img-fallback').style.display='flex'"
+          />
+          <div class="prod-img-fallback" style="display:none;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"><circle cx="12" cy="14" r="6"/><path d="M12 8V4M8 5l4-3 4 3"/></svg>
+            <span class="prod-img-fallback-label">Godwin</span>
+          </div>
+          <span class="prod-img-badge godwin">Godwin</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">CD150 — Dri-Prime®</div>
+          <p class="prod-cat-desc">The industry-standard Dri-Prime® automatic self-priming pump. Handles suction lifts without external priming devices. Robust cast iron construction, designed for round-the-clock operation on construction sites, mines and flood events.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Dri-Prime®</span>
+            <span class="prod-cat-tag">24/7 duty</span>
+            <span class="prod-cat-tag">Cast iron</span>
+            <span class="prod-cat-tag">Flood response</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+      <!-- Heidra 100SG -->
+      <article class="prod-cat-card" data-brand="godwin">
+        <div class="prod-img-wrap">
+          <img
+            src="https://www.xylem.com/siteassets/brand/godwin/product-images/heidra_100sg_godwin_us_main.jpg"
+            alt="Godwin Heidra 100SG Hydraulic Submersible Pump"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentNode.querySelector('.prod-img-fallback').style.display='flex'"
+          />
+          <div class="prod-img-fallback" style="display:none;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"><path d="M12 2v20M4 12h16"/><circle cx="12" cy="12" r="5"/></svg>
+            <span class="prod-img-fallback-label">Godwin</span>
+          </div>
+          <span class="prod-img-badge godwin">Godwin</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">Heidra 100SG — Submersible</div>
+          <p class="prod-cat-desc">Hydraulically-driven submersible dewatering pump for deep excavations, tunnels, mines and marine applications. No electric power at the pump head — safe for use in hazardous, submerged or explosive environments.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Hydraulic drive</span>
+            <span class="prod-cat-tag">Submersible</span>
+            <span class="prod-cat-tag">Hazardous zones</span>
+            <span class="prod-cat-tag">Deep excavation</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Request quote</a>
+        </div>
+      </article>
+
+      <!-- Godwin Rental fleet -->
+      <article class="prod-cat-card" data-brand="godwin">
+        <div class="prod-img-wrap" style="background:linear-gradient(135deg,#00345a 0%,#00629B 100%);">
+          <div class="prod-img-fallback" style="display:flex;">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 4v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span class="prod-img-fallback-label">Godwin · Fleet</span>
+          </div>
+          <span class="prod-img-badge godwin">Godwin</span>
+        </div>
+        <div class="prod-cat-body">
+          <div class="prod-cat-name">Pump Rental Fleet</div>
+          <p class="prod-cat-desc">Godwin maintains a global rental fleet of over 20,000 portable pumps for emergency bypass, planned maintenance shutdowns and flood response. Available on short notice with 24/7 support. Contact IPG for rental availability in the Netherlands.</p>
+          <div class="prod-cat-specs">
+            <span class="prod-cat-tag">Rental</span>
+            <span class="prod-cat-tag">Emergency</span>
+            <span class="prod-cat-tag">Bypass pumping</span>
+            <span class="prod-cat-tag">24/7</span>
+          </div>
+          <a href="contact.html" class="prod-cat-action">Check availability</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CTA
+  ═══════════════════════════════════════════ -->
+  <section class="cta-sec" aria-labelledby="xylem-cta-heading">
+    <div class="cta-bg" aria-hidden="true">XYLEM</div>
+    <div class="cta-inner">
+      <h2 class="cta-hl rv" id="xylem-cta-heading">Get a Xylem<br>Quote Today</h2>
+      <div class="cta-r rv d2">
+        <p class="cta-dsc">Tell us which Xylem pump you need — Flygt, Lowara or Godwin. Our specialists will respond within 24 hours with the right model, availability and a competitive price. No obligation.</p>
+        <a href="contact.html" class="btn-dark">Request a Quote</a>
+        <a href="overhaul.html" class="btn-out">Xylem Pump Overhaul</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="ft-inner">
+      <div>
+        <div class="ft-brand">IPG<em>.</em></div>
+        <p class="ft-sub">Industrial Pump Group Netherlands — brand-independent pump specialist since 2003. Concordiastraat 30, 1951 AS Velsen-Noord.</p>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Xylem Brands</div>
+        <ul class="ft-links">
+          <li><a href="xylem.html#flygt">Flygt Pumps</a></li>
+          <li><a href="xylem.html#lowara">Lowara Pumps</a></li>
+          <li><a href="xylem.html#godwin">Godwin Pumps</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Overhaul</div>
+        <ul class="ft-links">
+          <li><a href="overhaul.html#pump-overhaul">Pump Overhaul</a></li>
+          <li><a href="overhaul.html#sustainable">Sustainable &amp; Circular</a></li>
+          <li><a href="overhaul.html#preventive">Preventive Maintenance</a></li>
+          <li><a href="overhaul.html#onsite">On-Site Inspection</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-ttl">Company</div>
+        <ul class="ft-links">
+          <li><a href="about.html">About IPG</a></li>
+          <li><a href="webshop.html">Webshop</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html">Request Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">© 2024 Industrial Pump Group Netherlands B.V. · KvK 340 89 823 · VAT NL 8034.07.798.B01</span>
+      <span class="ft-copy">NL · EN</span>
+    </div>
+  </footer>
+
+  <!-- Brand filter script -->
+  <script>
+    function filterBrand(brand, el) {
+      document.querySelectorAll('.xbs-brand').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('[data-brand-section]').forEach(sec => {
+        if (brand === 'all' || sec.dataset.brandSection === brand) {
+          sec.style.display = '';
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+      if (brand !== 'all') {
+        const target = document.getElementById(brand);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  </script>
+
+  <script type="module">
+    import { initCursor  } from '../assets/js/cursor.js';
+    import { initNav     } from '../assets/js/nav.js';
+    import { initReveals } from '../assets/js/reveal.js';
+    document.addEventListener('DOMContentLoaded', () => { initCursor(); initNav(); initReveals(); });
+  </script>
+</body>
+</html>

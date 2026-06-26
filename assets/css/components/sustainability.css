@@ -1,0 +1,62 @@
+/* ============================================================
+   IPG REVAMP — Sustainability Section
+   ============================================================ */
+
+.sustain {
+  background: var(--vapor);
+  color: var(--void);
+  padding: var(--section-py) var(--pad-x);
+}
+
+.s-grid {
+  max-width: var(--max-w);
+  margin: 3rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(4, 6, 10, 0.07);
+}
+
+.s-card {
+  background: var(--vapor);
+  padding: 2.5rem;
+  transition: background 0.3s;
+}
+.s-card:hover { background: #E6EAF0; }
+
+.s-line {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--kinetic);
+  margin-bottom: 1.5rem;
+}
+
+.s-ttl {
+  font-family: var(--ff-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.75rem;
+  color: var(--void);
+  font-variation-settings: 'wght' 700, 'opsz' var(--vf-opsz-large);
+  transition: var(--font-transition);
+}
+.s-card:hover .s-ttl {
+  font-variation-settings: 'wght' 800, 'opsz' var(--vf-opsz-large);
+}
+
+.s-tx {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #3A5060;
+  font-weight: 400;
+  font-variation-settings: var(--vf-body);
+}
+
+@media (max-width: 1024px) {
+  .s-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .s-grid { grid-template-columns: 1fr; }
+}

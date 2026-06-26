@@ -1,0 +1,104 @@
+/* ============================================================
+   IPG REVAMP — Heritage Section
+   ============================================================ */
+
+.heritage {
+  background: var(--chamber);
+  padding: clamp(5rem, 15vh, 14rem) var(--pad-x);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Giant ghost year — purely decorative */
+.hbg {
+  position: absolute;
+  font-family: var(--ff-display);
+  font-size: 30vw;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.022);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  right: -2vw;
+  bottom: -2vh;
+  pointer-events: none;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.heritage-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.h-eye {
+  font-family: var(--ff-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--precision);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.h-eye::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: var(--precision);
+  flex-shrink: 0;
+}
+
+.h-hl {
+  font-family: var(--ff-display);
+  font-size: clamp(3rem, 8vw, 9.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  max-width: 14ch;
+  margin-bottom: 4rem;
+  color: var(--white);
+  font-optical-sizing: auto;
+  font-variation-settings: var(--vf-display);
+}
+
+.milestones {
+  display: flex;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.ms-yr {
+  font-family: var(--ff-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--kinetic);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  font-optical-sizing: auto;
+  font-variation-settings: 'wght' 900, 'opsz' var(--vf-opsz-display);
+  transition: var(--font-transition);
+}
+.milestones > div:hover .ms-yr {
+  font-variation-settings: 'wght' 900, 'opsz' var(--vf-opsz-display);
+  letter-spacing: -0.05em;
+}
+
+.ms-tx {
+  font-size: 0.9rem;
+  color: var(--cloud);
+  line-height: 1.7;
+  max-width: 20ch;
+  font-weight: 400;
+  font-variation-settings: var(--vf-body);
+}
+
+@media (max-width: 640px) {
+  .milestones { gap: 2rem; }
+  .ms-yr { font-size: 2rem; }
+}

@@ -1,0 +1,74 @@
+/* ============================================================
+   IPG REVAMP — Process / How We Build Section
+   ============================================================ */
+
+.process {
+  background: var(--void);
+  padding: var(--section-py) var(--pad-x);
+}
+
+.process-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 4rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.p-step {
+  padding: 2.5rem 2rem 2.5rem 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  opacity: 0;
+  transform: translateY(1.8rem);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.p-step:last-child { border-right: none; padding-right: 0; }
+.p-step.vis { opacity: 1; transform: translateY(0); }
+
+.p-step-n {
+  font-family: var(--ff-display);
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.04);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.4rem;
+  font-variation-settings: var(--vf-display);
+}
+
+.p-step-t {
+  font-family: var(--ff-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.65rem;
+  color: var(--white);
+  font-variation-settings: 'wght' 700, 'opsz' var(--vf-opsz-large);
+  transition: var(--font-transition);
+}
+.p-step.vis:hover .p-step-t {
+  font-variation-settings: 'wght' 800, 'opsz' var(--vf-opsz-large);
+}
+
+.p-step-d {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--cloud);
+  font-weight: 400;
+  font-variation-settings: var(--vf-body);
+}
+
+@media (max-width: 1024px) {
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .p-step { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(255,255,255,.04); padding-bottom: 2rem; }
+  .p-step:nth-child(even) { padding-left: 2rem; border-left: 1px solid rgba(255,255,255,.04); }
+}
+
+@media (max-width: 640px) {
+  .process-steps { grid-template-columns: 1fr; }
+  .p-step { padding-left: 0 !important; border-left: none !important; }
+}

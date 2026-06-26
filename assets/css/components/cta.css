@@ -1,0 +1,71 @@
+/* ============================================================
+   IPG REVAMP — CTA Section
+   ============================================================ */
+
+.cta-sec {
+  background: var(--kinetic);
+  padding: clamp(5rem, 15vh, 13rem) var(--pad-x);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ghost word — purely decorative depth */
+.cta-bg {
+  position: absolute;
+  font-family: var(--ff-display);
+  font-size: 26vw;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.09);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  right: -3vw;
+  top: 50%;
+  transform: translateY(-50%);
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+}
+
+.cta-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.cta-hl {
+  font-family: var(--ff-display);
+  font-size: clamp(3rem, 7vw, 8.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--void);
+  max-width: 14ch;
+  font-optical-sizing: auto;
+  font-variation-settings: var(--vf-display);
+}
+
+.cta-r {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  max-width: 36ch;
+}
+
+.cta-dsc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgba(4, 6, 10, 0.82);
+  font-weight: 400;
+  font-variation-settings: var(--vf-body);
+}
+
+@media (max-width: 1024px) {
+  .cta-inner { flex-direction: column; gap: 2.5rem; }
+}

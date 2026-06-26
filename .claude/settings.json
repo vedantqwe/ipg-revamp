@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:industrialpumps.nl)",
+      "PowerShell(Start-Process \"c:\\\\Users\\\\VedantRai\\\\IPG Revamp\\\\index.html\")"
+    ]
+  }
+}
