@@ -7,8 +7,8 @@
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 0 var(--pad-x) 8vh;
+  justify-content: flex-start;
+  padding: clamp(6rem, 15vh, 10rem) var(--pad-x) clamp(3rem, 8vh, 6rem);
   overflow: hidden;
   background: var(--void);
   background-size: cover;
@@ -43,6 +43,9 @@
 .hero-inner {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .hero-eyebrow {
@@ -87,9 +90,10 @@
 
 @keyframes lnUp { to { transform: translateY(0); } }
 
-/* — Bottom bar — */
+/* — Bottom bar — pinned to bottom of hero-inner */
 .hero-foot {
-  margin-top: 3.5rem;
+  margin-top: auto;
+  padding-top: 2rem;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
